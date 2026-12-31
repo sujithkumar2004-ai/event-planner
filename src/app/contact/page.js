@@ -1,11 +1,17 @@
 import Image from "next/image";
 import ConsultationForm from "@/components/ConsultationForm";
+import {
+  PhoneIcon,
+  WhatsAppIcon,
+  InstagramIcon,
+  MapPinIcon,
+} from "@/components/Icons";
 import { BRAND, LEADERSHIP_TEAM } from "@/data/portfolioData";
 
 export const metadata = {
   title: "Contact — Opulent Event Planners | Chennai, India",
   description:
-    "Connect with Founder Chelsea Rawlin and Sales & Marketing lead Sudhakar Samuel at Opulent Event Planners in Chennai, India.",
+    "Connect with Founder Chelsea Rawlin and Sales & Marketing Head Sudhakar Samuel at Opulent Event Planners in Chennai, India.",
 };
 
 export default async function ContactPage({ searchParams }) {
@@ -62,48 +68,78 @@ export default async function ContactPage({ searchParams }) {
               >
                 <span className="eyebrow text-[#8F6B29]">{person.role}</span>
                 <h2 className="text-3xl text-[#102B27] mt-1">{person.name}</h2>
-                <div className="mt-4 pt-4 border-t border-[#20332F]/10 space-y-2 text-sm">
-                  <div className="flex items-center justify-between">
-                    <span className="eyebrow text-[#52635F]">Contact No</span>
+                <div className="mt-4 pt-4 border-t border-[#20332F]/10 flex items-center justify-between gap-4 text-sm">
+                  <div className="space-y-1.5">
                     <a
                       href={person.phoneHref}
-                      className="font-medium text-[#102B27] hover:text-[#8F6B29]"
+                      className="inline-flex items-center gap-2 font-medium text-[#102B27] hover:text-[#8F6B29]"
                     >
-                      {person.phone}
+                      <PhoneIcon className="w-4 h-4 text-[#8F6B29]" />
+                      <span>{person.phone}</span>
                     </a>
-                  </div>
-                  {person.alternatePhone && (
-                    <div className="flex items-center justify-between">
-                      <span className="eyebrow text-[#52635F]">
-                        Alternate No
-                      </span>
+                    {person.alternatePhone && (
                       <a
                         href={person.alternatePhoneHref}
-                        className="font-medium text-[#102B27] hover:text-[#8F6B29]"
+                        className="flex items-center gap-2 text-xs text-[#52635F] hover:text-[#8F6B29]"
                       >
-                        {person.alternatePhone}
+                        <PhoneIcon className="w-3.5 h-3.5 text-[#8F6B29]" />
+                        <span>{person.alternatePhone}</span>
                       </a>
-                    </div>
-                  )}
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={`https://wa.me/${person.phone.replace(/[^0-9]/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`WhatsApp ${person.name}`}
+                      title={`WhatsApp ${person.phone}`}
+                      className="w-9 h-9 border border-[#20332F]/20 text-[#102B27] hover:bg-[#102B27] hover:text-[#DFC18A] flex items-center justify-center transition-colors"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                    </a>
+                    <a
+                      href={BRAND.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                      title={BRAND.instagramHandle}
+                      className="w-9 h-9 border border-[#20332F]/20 text-[#102B27] hover:bg-[#102B27] hover:text-[#DFC18A] flex items-center justify-center transition-colors"
+                    >
+                      <InstagramIcon className="w-4 h-4" />
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
 
-            <div className="bg-[#EFEAE0] border border-[#20332F]/12 p-7 space-y-3 text-sm">
-              <div>
-                <span className="eyebrow text-[#8F6B29] block">Instagram</span>
+            <div className="bg-[#EFEAE0] border border-[#20332F]/12 p-7 flex items-center justify-between gap-4 text-sm">
+              <div className="flex items-center gap-2.5 text-[#20332F]">
+                <MapPinIcon className="w-4 h-4 text-[#8F6B29] shrink-0" />
+                <span className="text-base">{BRAND.location}</span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={BRAND.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#102B27] font-medium hover:text-[#8F6B29]"
+                  aria-label="Instagram"
+                  title={BRAND.instagramHandle}
+                  className="w-9 h-9 border border-[#20332F]/20 text-[#102B27] hover:bg-[#102B27] hover:text-[#DFC18A] flex items-center justify-center transition-colors"
                 >
-                  {BRAND.instagramHandle} ↗
+                  <InstagramIcon className="w-4 h-4" />
                 </a>
-              </div>
-              <div>
-                <span className="eyebrow text-[#8F6B29] block">Location</span>
-                <p className="text-xl text-[#20332F]">{BRAND.location}</p>
+                <a
+                  href="https://wa.me/919940014000"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  title="WhatsApp +91 9940014000"
+                  className="w-9 h-9 border border-[#20332F]/20 text-[#102B27] hover:bg-[#102B27] hover:text-[#DFC18A] flex items-center justify-center transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                </a>
               </div>
             </div>
           </div>

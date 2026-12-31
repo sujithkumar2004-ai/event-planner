@@ -69,7 +69,7 @@ export default function PortfolioGallery({
 
       {/* Text-Only Editorial Filter Tabs */}
       {showControls && (
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-3 py-6">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 py-5">
           {PORTFOLIO_CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
             return (
@@ -81,7 +81,7 @@ export default function PortfolioGallery({
                   setActiveCategory(category);
                   setSelectedIndex(null);
                 }}
-                className={`py-1 text-base sm:text-lg uppercase tracking-[0.12em] transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`py-1 text-xs sm:text-[13px] uppercase tracking-[0.14em] transition-colors cursor-pointer bg-transparent border-0 ${
                   isActive
                     ? "text-[#DFC18A] font-semibold underline underline-offset-8 decoration-[#DFC18A]"
                     : "text-[#F7F4ED]/75 hover:text-[#DFC18A]"

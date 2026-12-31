@@ -21,7 +21,7 @@ export default function FaqAccordion({
   return (
     <div>
       {showFilters && (
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pb-8 border-b border-[#20332F]/15">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2.5 pb-6 border-b border-[#20332F]/15">
           {FAQ_CATEGORIES.map((category) => {
             const active = activeCategory === category;
             return (
@@ -33,7 +33,7 @@ export default function FaqAccordion({
                   setActiveCategory(category);
                   setOpenIndex(0);
                 }}
-                className={`py-1 text-lg uppercase tracking-[0.1em] transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`py-1 text-xs sm:text-[13px] uppercase tracking-[0.14em] transition-colors cursor-pointer bg-transparent border-0 ${
                   active
                     ? "text-[#102B27] font-semibold underline underline-offset-8 decoration-[#8F6B29]"
                     : "text-[#52635F] hover:text-[#102B27]"

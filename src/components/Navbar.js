@@ -63,7 +63,7 @@ export default function Navbar() {
             <span className="block font-editorial text-2xl sm:text-[26px] text-[#F7F4ED] tracking-wide">
               {BRAND.name}
             </span>
-            <span className="block mt-1.5 text-[10px] uppercase tracking-[0.26em] text-[#DFC18A]">
+            <span className="block font-editorial mt-1.5 text-[11px] uppercase tracking-[0.22em] text-[#DFC18A]">
               {BRAND.tagline}
             </span>
           </div>
@@ -77,7 +77,7 @@ export default function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[12px] uppercase tracking-[0.16em] transition-colors ${
+                className={`font-editorial text-sm uppercase tracking-[0.16em] transition-colors ${
                   active
                     ? "text-[#DFC18A] underline underline-offset-[10px] decoration-[#DFC18A]"
                     : "text-[#F7F4ED]/85 hover:text-[#DFC18A]"
@@ -90,7 +90,7 @@ export default function Navbar() {
 
           <Link
             href="/contact"
-            className="ml-2 px-5 py-3.5 border border-[#DFC18A] text-[#DFC18A] hover:bg-[#DFC18A] hover:text-[#102B27] text-[11px] uppercase tracking-[0.18em] font-medium transition-colors"
+            className="font-editorial ml-2 px-5 py-3 border border-[#DFC18A] text-[#DFC18A] hover:bg-[#DFC18A] hover:text-[#102B27] text-xs uppercase tracking-[0.18em] transition-colors"
           >
             Enquire Now
           </Link>
@@ -101,7 +101,7 @@ export default function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
-          className="lg:hidden px-4 py-2.5 border border-[#DFC18A] text-[#DFC18A] text-[11px] uppercase tracking-[0.18em] cursor-pointer"
+          className="font-editorial lg:hidden px-4 py-2.5 border border-[#DFC18A] text-[#DFC18A] text-xs uppercase tracking-[0.18em] cursor-pointer"
         >
           {mobileOpen ? "Close" : "Menu"}
         </button>
@@ -118,7 +118,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`py-2.5 text-[12px] uppercase tracking-[0.18em] border-b border-white/10 ${
+                  className={`font-editorial py-2.5 text-sm uppercase tracking-[0.18em] border-b border-white/10 ${
                     active ? "text-[#DFC18A]" : "text-[#F7F4ED]"
                   }`}
                 >
@@ -129,7 +129,7 @@ export default function Navbar() {
             <Link
               href="/contact"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex justify-center px-5 py-3.5 border border-[#DFC18A] bg-[#DFC18A] text-[#102B27] text-[11px] uppercase tracking-[0.18em] font-medium"
+              className="font-editorial mt-2 inline-flex justify-center px-5 py-3.5 border border-[#DFC18A] bg-[#DFC18A] text-[#102B27] text-xs uppercase tracking-[0.18em]"
             >
               Enquire Now
             </Link>

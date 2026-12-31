@@ -4,6 +4,7 @@ import HeroShowcase from "@/components/HeroShowcase";
 import PortfolioGallery from "@/components/PortfolioGallery";
 import FaqAccordion from "@/components/FaqAccordion";
 import ConsultationForm from "@/components/ConsultationForm";
+import { PhoneIcon, WhatsAppIcon, InstagramIcon } from "@/components/Icons";
 import {
   BRAND,
   LEADERSHIP_TEAM,
@@ -275,38 +276,46 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="mt-8 pt-5 border-t border-[#20332F]/10 space-y-2 text-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="eyebrow text-[#52635F]">Contact No</span>
+                  <div className="mt-8 pt-5 border-t border-[#20332F]/10 flex items-center justify-between gap-4 text-sm">
+                    <div className="space-y-1.5">
                       <a
                         href={person.phoneHref}
-                        className="font-medium text-[#102B27] hover:text-[#8F6B29]"
+                        className="inline-flex items-center gap-2 font-medium text-[#102B27] hover:text-[#8F6B29]"
                       >
-                        {person.phone}
+                        <PhoneIcon className="w-4 h-4 text-[#8F6B29]" />
+                        <span>{person.phone}</span>
                       </a>
-                    </div>
-                    {person.alternatePhone && (
-                      <div className="flex items-center justify-between">
-                        <span className="eyebrow text-[#52635F]">
-                          Alternate No
-                        </span>
+                      {person.alternatePhone && (
                         <a
                           href={person.alternatePhoneHref}
-                          className="font-medium text-[#102B27] hover:text-[#8F6B29]"
+                          className="flex items-center gap-2 text-xs text-[#52635F] hover:text-[#8F6B29]"
                         >
-                          {person.alternatePhone}
+                          <PhoneIcon className="w-3.5 h-3.5 text-[#8F6B29]" />
+                          <span>{person.alternatePhone}</span>
                         </a>
-                      </div>
-                    )}
-                    <div className="flex items-center justify-between">
-                      <span className="eyebrow text-[#52635F]">Instagram</span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <a
+                        href={`https://wa.me/${person.phone.replace(/[^0-9]/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`WhatsApp ${person.name}`}
+                        title={`WhatsApp ${person.phone}`}
+                        className="w-9 h-9 border border-[#20332F]/20 text-[#102B27] hover:bg-[#102B27] hover:text-[#DFC18A] flex items-center justify-center transition-colors"
+                      >
+                        <WhatsAppIcon className="w-4 h-4" />
+                      </a>
                       <a
                         href={BRAND.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#8F6B29] hover:underline"
+                        aria-label="Instagram"
+                        title={person.instagram}
+                        className="w-9 h-9 border border-[#20332F]/20 text-[#102B27] hover:bg-[#102B27] hover:text-[#DFC18A] flex items-center justify-center transition-colors"
                       >
-                        {person.instagram}
+                        <InstagramIcon className="w-4 h-4" />
                       </a>
                     </div>
                   </div>

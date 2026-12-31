@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { BRAND, LEADERSHIP_TEAM } from "@/data/portfolioData";
 
 const EVENT_CATEGORIES = [
@@ -110,7 +111,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
         </h3>
         <p className="text-2xl text-[#F7F4ED]/85 mt-4 leading-relaxed">
           Chelsea Rawlin, Sudhakar Samuel, and the {BRAND.name} team have
-          received your enquiry. Expect a personal response within 24 hours —{" "}
+          received your enquiry. Expect a personal response within 12 hours —{" "}
           {BRAND.tagline}
         </p>
 
@@ -199,7 +200,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
           </h3>
         </div>
         <span className="text-[11px] uppercase tracking-[0.16em] text-[#52635F]">
-          Response within 24 hrs
+          Response within 12 hrs
         </span>
       </div>
 
@@ -424,24 +425,22 @@ export default function ConsultationForm({ defaultStyle = "" }) {
           Request Private Consultation
         </button>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#52635F] pt-1">
-          <span>
-            Prefer a direct call?{" "}
-            <a
-              href={LEADERSHIP_TEAM[0].phoneHref}
-              className="text-[#102B27] font-medium hover:text-[#8F6B29]"
-            >
-              {LEADERSHIP_TEAM[0].phone}
-            </a>{" "}
-            (Chelsea)
-          </span>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52635F] pt-1">
+          <a
+            href={LEADERSHIP_TEAM[0].phoneHref}
+            className="inline-flex items-center gap-2 text-[#102B27] font-medium hover:text-[#8F6B29]"
+          >
+            <PhoneIcon className="w-4 h-4 text-[#8F6B29]" />
+            <span>{LEADERSHIP_TEAM[0].phone} (Chelsea)</span>
+          </a>
           <a
             href={`https://wa.me/919940014000?text=${whatsappSummary}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="uppercase tracking-[0.16em] text-[11px] text-[#8F6B29] hover:text-[#102B27] underline underline-offset-4"
+            className="inline-flex items-center gap-2 uppercase tracking-[0.14em] text-xs text-[#8F6B29] hover:text-[#102B27]"
           >
-            Send via WhatsApp →
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>WhatsApp</span>
           </a>
         </div>
       </div>

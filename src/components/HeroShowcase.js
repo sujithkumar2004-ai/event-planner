@@ -7,44 +7,44 @@ import { BRAND } from "@/data/portfolioData";
 
 const HERO_SLIDES = [
   {
-    image: "/images/floral-stage-aisle.jpg",
-    alt: "Opulent Event Planners architectural white floral wedding stage and illuminated aisle",
-    eyebrow: "Opulent Event Planners · Chennai, India",
-    headline: "We Plan,",
-    highlight: "You Shine.",
-    caption:
-      "Weddings, Social Events, Corporate Events, PR Events & Workshops crafted with timeless beauty.",
-    credit: "The Ivory Botanical Pavilion · Chennai",
+    image: "/images/corporate-pr-gala.jpg",
+    alt: "DJ stage lighting, concert production, and PR gala by Opulent Event Planners",
+    credit: "DJ Nights, Stage Lighting & PR Galas · Chennai",
+  },
+  {
+    image: "/images/live-band-entertainment.jpg",
+    alt: "Live band, music, and high-energy celebration entertainment",
+    credit: "Live Bands, Music & Entertainment · Chennai",
+  },
+  {
+    image: "/images/dj-02.jpg",
+    alt: "Large-scale corporate trade expo and custom brand showcase",
+    credit: "Corporate Trade Expos & Brand Launches · Chennai",
+  },
+  {
+    image: "/images/dj-11.jpg",
+    alt: "Grand chandelier executive conference and corporate workshop hall",
+    credit: "Executive Conferences & Workshops · Chennai",
+  },
+  {
+    image: "/images/dj-15.jpg",
+    alt: "White-glove luxury catering and plated culinary hospitality",
+    credit: "White-Glove Catering & Culinary Craft · Chennai",
+  },
+  {
+    image: "/images/milestone-eighteen.jpg",
+    alt: "Gilded marquee lounge for social events and milestone birthdays",
+    credit: "Social Events, Birthdays & Milestones · Chennai",
   },
   {
     image: "/images/royal-evening-pavilion.jpg",
-    alt: "Illuminated outdoor wedding pavilion with gold damask drapery and chandeliers",
-    eyebrow: "End-to-End Onground Execution",
-    headline: "Celebrations",
-    highlight: "Under The Stars.",
-    caption:
-      "Venues, decorators, live bands, accommodations, and logistics — orchestrated by one dedicated team.",
-    credit: "Gilded Damask Evening Pavilion · Chennai",
+    alt: "Gilded evening wedding pavilion and floral ceremony architecture",
+    credit: "Grand Weddings & Evening Pavilions · Chennai",
   },
   {
-    image: "/images/bridal-saree-pavilion.jpg",
-    alt: "Indian bride in crimson and gold lehenga with bridesmaids in rose silk sarees",
-    eyebrow: "Weddings & Bridal Storytelling",
-    headline: "Tradition Meets",
-    highlight: "Timeless Grace.",
-    caption:
-      "From venue scouting, mood boards, and florists to photographers, make-up artists, and keepsakes.",
-    credit: "Crimson & Rose Bridal Court · Chennai",
-  },
-  {
-    image: "/images/chandelier-draping.jpg",
-    alt: "Bespoke silk ceiling draping and tiered crystal chandeliers",
-    eyebrow: "Architectural Decor & Lighting",
-    headline: "Spaces Made",
-    highlight: "Unforgettable.",
-    caption:
-      "Billowing ceiling drapery, crystal chandeliers, and curated dining experiences designed to awe.",
-    credit: "Celestial Slate & Crystal Canopy · Chennai",
+    image: "/images/dj-09.jpg",
+    alt: "Grand ballroom banquet reception and luxury table styling",
+    credit: "Grand Ballroom Banquets & Receptions · Chennai",
   },
 ];
 
@@ -56,7 +56,7 @@ export default function HeroShowcase() {
     if (paused) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6000);
+    }, 4500);
     return () => clearInterval(timer);
   }, [paused]);
 
@@ -113,39 +113,28 @@ export default function HeroShowcase() {
       <div className="relative z-20 max-w-[1360px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-10">
         <div className="max-w-2xl">
           <span className="eyebrow text-[#DFC18A] block mb-3 drop-shadow-sm">
-            {current.eyebrow}
+            Our Vision Statement
           </span>
 
-          <h1 className="text-5xl sm:text-7xl lg:text-[84px] text-[#F7F4ED] leading-[1.02] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-            {current.headline}{" "}
-            <span className="text-[#DFC18A]">{current.highlight}</span>
+          <h1 className="text-4xl sm:text-6xl lg:text-[66px] text-[#F7F4ED] leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
+            To create no two events in the{" "}
+            <span className="text-[#DFC18A]">same way.</span>
           </h1>
 
-          <p className="mt-5 text-2xl sm:text-3xl text-[#F7F4ED]/95 leading-snug max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
-            {current.caption}
+          <p className="mt-5 text-xl sm:text-2xl text-[#F7F4ED]/95 leading-snug max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
+            To curate each Event that shares its own story and meaning.
           </p>
+
+          <div className="mt-4 text-sm sm:text-base uppercase tracking-[0.26em] text-[#DFC18A] drop-shadow-sm">
+            Create. Curate. Ornate.
+          </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-8">
             <Link
               href="/portfolio"
-              className="group inline-flex items-stretch bg-[#0B211E]/75 backdrop-blur-md border-b-2 border-[#DFC18A] text-[#F7F4ED] hover:bg-[#102B27] transition-all duration-300"
+              className="group inline-flex items-center gap-2.5 pb-1.5 border-b border-[#DFC18A]/70 hover:border-[#DFC18A] text-[#F7F4ED] hover:text-[#DFC18A] text-lg tracking-[0.14em] uppercase transition-colors"
             >
-              <span className="px-7 py-3.5 text-lg tracking-[0.12em] uppercase font-medium group-hover:text-[#DFC18A] transition-colors">
-                Explore The Gallery
-              </span>
-              <span
-                aria-hidden="true"
-                className="w-12 bg-[#DFC18A] text-[#102B27] flex items-center justify-center text-lg font-semibold transition-all duration-300 group-hover:w-14 group-hover:bg-[#F7F4ED]"
-              >
-                →
-              </span>
-            </Link>
-
-            <Link
-              href="#consultation"
-              className="group inline-flex items-center gap-2.5 pb-1.5 border-b border-[#DFC18A]/60 hover:border-[#DFC18A] text-[#F7F4ED] hover:text-[#DFC18A] text-lg tracking-[0.12em] uppercase transition-colors"
-            >
-              <span>Enquire Now</span>
+              <span>Explore The Gallery</span>
               <span
                 aria-hidden="true"
                 className="text-sm transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -156,13 +145,24 @@ export default function HeroShowcase() {
           </div>
         </div>
 
-        {/* Right Minimal Featured Credit & Hairline Slide Bars */}
-        <div className="flex flex-col items-start lg:items-end gap-3 shrink-0">
-          <div className="text-right hidden sm:block">
-            <span className="block text-sm uppercase tracking-[0.16em] text-[#DFC18A]">
+        {/* Right Editorial Promise, Featured Credit & Hairline Slide Bars */}
+        <div className="flex flex-col items-start lg:items-end gap-4 shrink-0 max-w-md lg:text-right">
+          <div className="border-l-2 lg:border-l-0 lg:border-r-2 border-[#DFC18A]/80 pl-4 lg:pl-0 lg:pr-4">
+            <p className="text-xl sm:text-2xl text-[#F7F4ED] leading-snug drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]">
+              Chennai’s one stop shop for all your Event Needs!
+            </p>
+            <p className="text-base sm:text-lg text-[#DFC18A] mt-1 tracking-wide drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+              End to End Event Planning Solutions!
+            </p>
+          </div>
+
+          <div className="hidden sm:block pt-1">
+            <span className="block text-xs uppercase tracking-[0.18em] text-[#DFC18A]/90 drop-shadow-sm">
               Featured Frame
             </span>
-            <p className="text-xl text-[#F7F4ED]/90 mt-0.5">{current.credit}</p>
+            <p className="text-lg text-[#F7F4ED]/90 mt-0.5 drop-shadow-sm">
+              {current.credit}
+            </p>
           </div>
 
           {/* Hairline Slide Bars */}
