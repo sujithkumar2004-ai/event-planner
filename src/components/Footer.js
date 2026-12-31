@@ -1,5 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import SplitReveal from "@/components/SplitReveal";
+import Reveal from "@/components/Reveal";
 import {
   PhoneIcon,
   WhatsAppIcon,
@@ -9,6 +14,17 @@ import {
 import { BRAND, LEADERSHIP_TEAM } from "@/data/portfolioData";
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  const handleEnquireClick = (e) => {
+    if (pathname === "/contact") {
+      e.preventDefault();
+      document
+        .getElementById("enquiry-form")
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <footer className="mt-auto bg-[#102B27] text-[#F7F4ED]">
       {/* Warm Ivory Social Icon Band */}
@@ -18,12 +34,18 @@ export default function Footer() {
             <span className="eyebrow text-[#8F6B29] block mb-1.5">
               Connect With Us
             </span>
-            <h2 className="text-[28px] sm:text-4xl text-[#102B27]">
-              Let&apos;s get Social
-            </h2>
-            <p className="text-[14px] text-[#52635F] mt-1">
-              Follow our latest celebrations from {BRAND.location}
-            </p>
+            <SplitReveal
+              as="h2"
+              text="Let's get"
+              highlight="Social"
+              highlightClassName="text-[#8F6B29]"
+              className="text-[28px] sm:text-4xl text-[#102B27]"
+            />
+            <Reveal delay={120}>
+              <p className="text-[14px] text-[#52635F] mt-1">
+                Follow our latest celebrations from {BRAND.location}
+              </p>
+            </Reveal>
           </div>
 
           <div className="flex items-center gap-3">
@@ -73,13 +95,13 @@ export default function Footer() {
           {/* Left: Brand & Positioning */}
           <div className="flex flex-col gap-4 max-w-sm">
             <div className="flex items-center gap-4">
-              <div className="relative w-14 h-14 shrink-0">
+              <div className="relative w-14 h-14 overflow-hidden border border-[#DFC18A]/45 bg-[#F7F4ED] shrink-0">
                 <Image
                   src={BRAND.logo}
                   alt="Opulent Event Planners Crest"
                   fill
                   sizes="56px"
-                  className="object-contain"
+                  className="object-cover"
                 />
               </div>
               <div>
@@ -179,8 +201,9 @@ export default function Footer() {
             </nav>
 
             <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2 pb-1.5 border-b border-[#DFC18A]/75 hover:border-[#DFC18A] text-[#F7F4ED] hover:text-[#DFC18A] text-[12px] tracking-[0.18em] uppercase transition-colors"
+              href="/contact#enquiry-form"
+              onClick={handleEnquireClick}
+              className="group relative z-10 inline-flex items-center gap-2 pb-1.5 border-b border-[#DFC18A]/75 hover:border-[#DFC18A] text-[#F7F4ED] hover:text-[#DFC18A] text-[12px] tracking-[0.18em] uppercase transition-colors cursor-pointer"
             >
               <span>Enquire Now</span>
               <span
@@ -199,9 +222,6 @@ export default function Footer() {
         <div className="max-w-[1360px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[11px] uppercase tracking-[0.16em] text-[#DFC18A]">
           <span>
             {BRAND.name} · {BRAND.location}
-          </span>
-          <span className="text-[#F7F4ED]/75 tracking-[0.22em]">
-            {BRAND.tagline}
           </span>
           <span className="text-[#F7F4ED]/55">
             © {new Date().getFullYear()} All Rights Reserved

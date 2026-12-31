@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
+import Reveal from "@/components/Reveal";
+import SplitReveal from "@/components/SplitReveal";
 import { PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { BRAND, LEADERSHIP_TEAM } from "@/data/portfolioData";
 
@@ -35,10 +37,16 @@ export default function FaqPage() {
           <span className="eyebrow text-[#DFC18A] block mb-3">
             {BRAND.name} · {BRAND.location}
           </span>
-          <h1 className="text-[clamp(44px,6vw,78px)] text-[#F7F4ED] leading-[1.04]">
-            Frequently Asked <span className="text-[#DFC18A]">Questions</span>
-          </h1>
-          <p className="mt-4 text-[16px] leading-[1.8] text-[#F1EEE7] max-w-[580px]">
+          <SplitReveal
+            as="h1"
+            immediate
+            baseDelay={580}
+            stagger={75}
+            text="Frequently Asked"
+            highlight="Questions"
+            className="text-[clamp(44px,6vw,78px)] text-[#F7F4ED] leading-[1.04]"
+          />
+          <p className="mt-4 text-[16px] leading-[1.8] text-[#F1EEE7] max-w-[580px] animate-hero-fade-delay">
             Everything you need to know about planning your wedding, social
             celebration, corporate gala, PR event, or workshop with us.
           </p>
@@ -48,12 +56,13 @@ export default function FaqPage() {
       {/* Interactive FAQ Section */}
       <section className="px-4 sm:px-10 lg:px-14 py-14 sm:py-20">
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          <div className="lg:col-span-8">
+          <Reveal className="lg:col-span-8">
             <FaqAccordion showFilters />
-          </div>
+          </Reveal>
 
           {/* Right Direct Concierge Box */}
-          <aside className="lg:col-span-4 bg-white border border-[#20332F]/15 border-t-[3px] border-t-[#102B27] p-6 sm:p-8 space-y-6">
+          <Reveal delay={120} className="lg:col-span-4">
+          <aside className="bg-white border border-[#20332F]/15 border-t-[3px] border-t-[#102B27] p-6 sm:p-8 space-y-6">
             <div>
               <span className="eyebrow text-[#8F6B29] block">
                 Still Have Questions?
@@ -108,7 +117,7 @@ export default function FaqPage() {
             </div>
 
             <Link
-              href="/contact"
+              href="/contact#enquiry-form"
               className="group w-full inline-flex items-stretch justify-between bg-[#102B27] border-b-2 border-[#DFC18A] text-[#F7F4ED] hover:bg-[#183631] transition-colors"
             >
               <span className="px-6 py-3.5 text-[11px] tracking-[0.18em] uppercase">
@@ -122,6 +131,7 @@ export default function FaqPage() {
               </span>
             </Link>
           </aside>
+          </Reveal>
         </div>
       </section>
     </div>

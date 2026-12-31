@@ -1,5 +1,6 @@
 import Image from "next/image";
 import PortfolioGallery from "@/components/PortfolioGallery";
+import SplitReveal from "@/components/SplitReveal";
 import { BRAND } from "@/data/portfolioData";
 
 export const metadata = {
@@ -34,9 +35,15 @@ export default function PortfolioPage() {
           <span className="eyebrow text-[#DFC18A] block mb-3">
             {BRAND.name} Portfolio
           </span>
-          <h1 className="text-[clamp(44px,6vw,78px)] text-[#F7F4ED] leading-[1.04] max-w-3xl">
-            Events, Entertainment &amp; Celebrations
-          </h1>
+          <SplitReveal
+            as="h1"
+            immediate
+            baseDelay={580}
+            stagger={75}
+            text="Events, Entertainment &"
+            highlight="Celebrations"
+            className="text-[clamp(44px,6vw,78px)] text-[#F7F4ED] leading-[1.04] max-w-3xl"
+          />
           <a
             href="#gallery"
             className="group mt-8 inline-flex items-stretch bg-[#0B211E]/75 backdrop-blur-md border-b-2 border-[#DFC18A] text-[#F7F4ED] hover:bg-[#102B27] transition-all duration-300"

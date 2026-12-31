@@ -1,6 +1,7 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ButterflyIntro from "@/components/ButterflyIntro";
 
 export const metadata = {
   title: "Opulent Event Planners — We Plan, You Shine. | Chennai, India",
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-[#102B27] text-[#F7F4ED]">
+        <ButterflyIntro />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import SplitReveal from "@/components/SplitReveal";
 import {
   BRAND,
   COMPLETE_SERVICES_LIST,
@@ -38,10 +40,16 @@ export default function ServicesPage() {
           <span className="eyebrow text-[#DFC18A] block mb-3">
             {BRAND.name} · {BRAND.location}
           </span>
-          <h1 className="text-[clamp(44px,6vw,78px)] text-[#F7F4ED] leading-[1.04]">
-            We Plan, <span className="text-[#DFC18A]">You Shine.</span>
-          </h1>
-          <p className="mt-4 text-[16px] leading-[1.8] text-[#F1EEE7] max-w-2xl">
+          <SplitReveal
+            as="h1"
+            immediate
+            baseDelay={580}
+            stagger={75}
+            text="We Plan,"
+            highlight="You Shine."
+            className="text-[clamp(44px,6vw,78px)] text-[#F7F4ED] leading-[1.04]"
+          />
+          <p className="mt-4 text-[16px] leading-[1.8] text-[#F1EEE7] max-w-2xl animate-hero-fade-delay">
             {BRAND.specialties.join(" · ")}
           </p>
         </div>
@@ -55,17 +63,21 @@ export default function ServicesPage() {
             <span className="eyebrow text-[#8F6B29] block mb-2">
               End-to-End Scope
             </span>
-            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
-              Our Services
-            </h2>
+            <SplitReveal
+              as="h2"
+              text="Our"
+              highlight="Services"
+              highlightClassName="text-[#8F6B29]"
+              className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]"
+            />
           </div>
-          <div className="relative w-16 h-16 shrink-0">
+          <div className="relative w-16 h-16 overflow-hidden border border-[#B69457]/50 bg-[#F7F4ED] shrink-0">
             <Image
               src={BRAND.logo}
               alt="Opulent Event Planners Crest"
               fill
               sizes="64px"
-              className="object-contain"
+              className="object-cover"
             />
           </div>
         </div>
@@ -74,12 +86,14 @@ export default function ServicesPage() {
           {COMPLETE_SERVICES_LIST.map((item, idx) => (
             <li
               key={item}
-              className="flex items-baseline gap-4 pb-3.5 border-b border-[#20332F]/12"
+              className="pb-3.5 border-b border-[#20332F]/12"
             >
-              <span className="text-[11px] tracking-[0.18em] text-[#8F6B29] font-medium shrink-0">
-                {String(idx + 1).padStart(2, "0")}
-              </span>
-              <p className="text-[15px] text-[#20332F] leading-[1.6]">{item}</p>
+              <Reveal delay={(idx % 4) * 70} className="flex items-baseline gap-4">
+                <span className="text-[11px] tracking-[0.18em] text-[#8F6B29] font-medium shrink-0">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <p className="text-[15px] text-[#20332F] leading-[1.6]">{item}</p>
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -92,7 +106,7 @@ export default function ServicesPage() {
         {SERVICES.map((service, index) => {
           const reversed = index % 2 === 1;
           return (
-            <div
+            <Reveal
               key={service.number}
               className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
             >
@@ -142,7 +156,7 @@ export default function ServicesPage() {
                   </Link>
                 </div>
               </div>
-            </div>
+            </Reveal>
           );
         })}
         </div>
@@ -154,12 +168,15 @@ export default function ServicesPage() {
           <span className="eyebrow text-[#DFC18A] block mb-2">
             Our Planning Workflow
           </span>
-          <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#F7F4ED] mb-12 leading-[1.12]">
-            Designed for Effortless Peace of Mind
-          </h2>
+          <SplitReveal
+            as="h2"
+            text="Designed for Effortless"
+            highlight="Peace of Mind"
+            className="text-[clamp(34px,4.3vw,56px)] text-[#F7F4ED] mb-12 leading-[1.12]"
+          />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {PROCESS_STEPS.map((s) => (
-              <div key={s.step} className="border-t border-[#DFC18A]/40 pt-5">
+            {PROCESS_STEPS.map((s, idx) => (
+              <Reveal key={s.step} delay={idx * 80} className="border-t border-[#DFC18A]/40 pt-5">
                 <span className="eyebrow text-[#DFC18A]">Step {s.step}</span>
                 <h3 className="text-[22px] text-[#F7F4ED] mt-2 mb-3">
                   {s.title}
@@ -167,7 +184,7 @@ export default function ServicesPage() {
                 <p className="text-[14px] text-[#F7F4ED]/80 leading-[1.75]">
                   {s.description}
                 </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

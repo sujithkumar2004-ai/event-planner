@@ -5,7 +5,7 @@ export const BRAND = {
   location: "Chennai, India",
   instagramHandle: "@opulenteventplanners",
   instagramUrl: "https://www.instagram.com/opulenteventplanners/",
-  logo: "/images/favicon.png",
+  logo: "/images/opulent-logo.jpg",
   specialties: [
     "Weddings",
     "Social Events",

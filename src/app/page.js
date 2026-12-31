@@ -4,6 +4,9 @@ import HeroShowcase from "@/components/HeroShowcase";
 import PortfolioGallery from "@/components/PortfolioGallery";
 import FaqAccordion from "@/components/FaqAccordion";
 import ConsultationForm from "@/components/ConsultationForm";
+import Reveal from "@/components/Reveal";
+import SplitReveal from "@/components/SplitReveal";
+import EpicCtaBand from "@/components/EpicCtaBand";
 import { PhoneIcon, WhatsAppIcon, InstagramIcon } from "@/components/Icons";
 import {
   BRAND,
@@ -28,13 +31,17 @@ export default function HomePage() {
         className="bg-[#F7F4ED] text-[#20332F] py-14 sm:py-28 px-4 sm:px-10 lg:px-14"
       >
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <span className="eyebrow text-[#8F6B29] block mb-3">
               About Us · {BRAND.specialties.join(" · ")}
             </span>
-            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
-              Spaces made for unforgettable moments.
-            </h2>
+            <SplitReveal
+              as="h2"
+              text="Spaces made for"
+              highlight="unforgettable moments."
+              highlightClassName="text-[#8F6B29]"
+              className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]"
+            />
             <p className="mt-6 text-[15px] text-[#52635F] leading-[1.9]">
               Founded by Chelsea Rawlin in Chennai, Opulent Event Planners
               curates every chapter of your celebration—from scouting venues and
@@ -43,13 +50,13 @@ export default function HomePage() {
             </p>
 
             <div className="mt-8 pt-6 border-t border-[#20332F]/15 flex items-center gap-5">
-              <div className="relative w-16 h-16 shrink-0">
+              <div className="relative w-16 h-16 overflow-hidden border border-[#B69457]/50 bg-[#F7F4ED] shrink-0">
                 <Image
                   src={BRAND.logo}
                   alt="Opulent Event Planners Official Crest"
                   fill
                   sizes="64px"
-                  className="object-contain"
+                  className="object-cover"
                 />
               </div>
               <div>
@@ -61,10 +68,10 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Sharp Architectural 3-Image Editorial Composition Featuring Founder */}
-          <div className="lg:col-span-7 grid grid-cols-12 gap-3">
+          <Reveal delay={120} className="lg:col-span-7 grid grid-cols-12 gap-3">
             <div className="col-span-12 sm:col-span-7 relative aspect-[4/5] bg-[#F4F3EE] border border-[#B69457]/30 overflow-hidden">
               <Image
                 src="/images/founder-chelsea-clean.jpg"
@@ -94,7 +101,7 @@ export default function HomePage() {
                 />
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -126,9 +133,13 @@ export default function HomePage() {
               <span className="eyebrow text-[#8F6B29] block mb-3">
                 Our Services
               </span>
-              <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
-                We Plan, <span className="text-[#8F6B29]">You Shine.</span>
-              </h2>
+              <SplitReveal
+                as="h2"
+                text="We Plan,"
+                highlight="You Shine."
+                highlightClassName="text-[#8F6B29]"
+                className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]"
+              />
               <p className="mt-5 text-[15px] text-[#52635F] leading-[1.9]">
                 From first venue walkthrough to final guest departure, every
                 detail is handled by one dedicated team.
@@ -146,14 +157,16 @@ export default function HomePage() {
                 {COMPLETE_SERVICES_LIST.map((service, i) => (
                   <li
                     key={service}
-                    className="flex items-baseline gap-4 pb-3 border-b border-[#20332F]/10"
+                    className="pb-3 border-b border-[#20332F]/10"
                   >
-                    <span className="text-[11px] tracking-[0.16em] text-[#8F6B29] font-medium shrink-0">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <p className="text-[15px] text-[#20332F] leading-[1.6]">
-                      {service}
-                    </p>
+                    <Reveal delay={(i % 4) * 65} className="flex items-baseline gap-4">
+                      <span className="text-[11px] tracking-[0.16em] text-[#8F6B29] font-medium shrink-0">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <p className="text-[15px] text-[#20332F] leading-[1.6]">
+                        {service}
+                      </p>
+                    </Reveal>
                   </li>
                 ))}
               </ul>
@@ -162,34 +175,33 @@ export default function HomePage() {
 
           {/* 4 Editorial Service Pillars */}
           <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
-            {SERVICES.map((service) => (
-              <article
-                key={service.number}
-                className="group bg-white border border-[#20332F]/12 flex flex-col"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#183631]">
-                  <Image
-                    src={service.image}
-                    alt={service.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="eyebrow text-[#8F6B29]">
-                      {service.number} · {service.tagline}
-                    </span>
-                    <h3 className="text-[25px] text-[#102B27] mt-2 leading-[1.25]">
-                      {service.title}
-                    </h3>
-                    <p className="text-[14px] text-[#52635F] mt-3 leading-[1.75]">
-                      {service.description}
-                    </p>
+            {SERVICES.map((service, idx) => (
+              <Reveal key={service.number} delay={idx * 90}>
+                <article className="group h-full bg-white border border-[#20332F]/12 flex flex-col transition-shadow duration-500 hover:shadow-xl">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#183631]">
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    />
                   </div>
-                </div>
-              </article>
+                  <div className="p-7 sm:p-8 flex-1 flex flex-col justify-between">
+                    <div>
+                      <span className="eyebrow text-[#8F6B29]">
+                        {service.number} · {service.tagline}
+                      </span>
+                      <h3 className="text-[25px] text-[#102B27] mt-2 leading-[1.25]">
+                        {service.title}
+                      </h3>
+                      <p className="text-[14px] text-[#52635F] mt-3 leading-[1.75]">
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -203,9 +215,12 @@ export default function HomePage() {
               <span className="eyebrow text-[#DFC18A] block mb-2">
                 360° Event Craft
               </span>
-              <h2 className="text-[clamp(30px,3.8vw,46px)] text-[#F7F4ED] leading-[1.12]">
-                Every Detail, Curated
-              </h2>
+              <SplitReveal
+                as="h2"
+                text="Every Detail,"
+                highlight="Curated"
+                className="text-[clamp(30px,3.8vw,46px)] text-[#F7F4ED] leading-[1.12]"
+              />
             </div>
             <Link
               href="/portfolio"
@@ -215,37 +230,56 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {EXPERIENCE_MOSAIC.map((item) => (
-              <Link
-                key={item.title}
-                href="/portfolio"
-                className="group relative aspect-[4/5] overflow-hidden bg-[#183631]"
-              >
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(8,28,25,0.9) 0%, rgba(8,28,25,0.2) 45%, transparent 100%)",
-                  }}
-                />
-                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
-                  <span className="block text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#DFC18A]">
-                    {item.tag}
-                  </span>
-                  <h3 className="text-[16px] sm:text-[22px] text-[#F7F4ED] mt-1 leading-[1.25]">
-                    {item.title}
-                  </h3>
-                </div>
-              </Link>
-            ))}
+          {/* Seamless Edge-to-Edge Editorial Collage (Zero Gap Between Photos) */}
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-0">
+            {EXPERIENCE_MOSAIC.map((item, idx) => {
+              const aspects = [
+                "aspect-[4/5]",
+                "aspect-[4/3]",
+                "aspect-[3/4]",
+                "aspect-[16/10]",
+                "aspect-[1/1]",
+                "aspect-[4/3]",
+                "aspect-[5/6]",
+                "aspect-[3/2]",
+              ];
+              return (
+                <Reveal
+                  key={item.title}
+                  variant="clip"
+                  delay={(idx % 3) * 90}
+                  className="m-0 break-inside-avoid"
+                >
+                  <Link
+                    href="/portfolio"
+                    className={`group relative block ${aspects[idx % aspects.length]} overflow-hidden bg-[#183631]`}
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(to top, rgba(8,28,25,0.9) 0%, rgba(8,28,25,0.2) 42%, transparent 100%)",
+                      }}
+                    />
+                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 transition-transform duration-500 ease-out group-hover:-translate-y-1">
+                      <span className="block text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#DFC18A]">
+                        {item.tag}
+                      </span>
+                      <h3 className="text-[18px] sm:text-[22px] text-[#F7F4ED] mt-1 leading-[1.25]">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -258,15 +292,19 @@ export default function HomePage() {
             <span className="eyebrow text-[#8F6B29] block mb-2">
               Leadership · {BRAND.location}
             </span>
-            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] mb-12 leading-[1.12]">
-              Meet Our Team
-            </h2>
+            <SplitReveal
+              as="h2"
+              text="Meet Our"
+              highlight="Team"
+              highlightClassName="text-[#8F6B29]"
+              className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] mb-12 leading-[1.12]"
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {LEADERSHIP_TEAM.map((person) => (
+              {LEADERSHIP_TEAM.map((person, idx) => (
+                <Reveal key={person.name} delay={idx * 100}>
                 <div
-                  key={person.name}
-                  className="bg-white border border-[#20332F]/15 p-8 sm:p-10 flex flex-col justify-between"
+                  className="h-full bg-white border border-[#20332F]/15 p-8 sm:p-10 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center gap-4 sm:gap-5">
@@ -338,6 +376,7 @@ export default function HomePage() {
                     </div>
                   </div>
                 </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -347,12 +386,16 @@ export default function HomePage() {
             <span className="eyebrow text-[#8F6B29] block mb-2">
               How We Work
             </span>
-            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] mb-12 leading-[1.12]">
-              From Mood Board to Celebration
-            </h2>
+            <SplitReveal
+              as="h2"
+              text="From Mood Board to"
+              highlight="Celebration"
+              highlightClassName="text-[#8F6B29]"
+              className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] mb-12 leading-[1.12]"
+            />
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {PROCESS_STEPS.map((s) => (
-                <div key={s.step} className="border-t border-[#B69457] pt-5">
+              {PROCESS_STEPS.map((s, idx) => (
+                <Reveal key={s.step} delay={idx * 80} className="border-t border-[#B69457] pt-5">
                   <span className="eyebrow text-[#8F6B29]">Step {s.step}</span>
                   <h3 className="text-[22px] text-[#102B27] mt-2 mb-3">
                     {s.title}
@@ -360,7 +403,7 @@ export default function HomePage() {
                   <p className="text-[14px] text-[#52635F] leading-[1.75]">
                     {s.description}
                   </p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -370,27 +413,30 @@ export default function HomePage() {
             <span className="eyebrow text-[#8F6B29] block mb-2">
               Client Words
             </span>
-            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] mb-12 leading-[1.12]">
-              Stories From Our Hosts
-            </h2>
+            <SplitReveal
+              as="h2"
+              text="Stories From Our"
+              highlight="Hosts"
+              highlightClassName="text-[#8F6B29]"
+              className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] mb-12 leading-[1.12]"
+            />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {TESTIMONIALS.map((t) => (
-                <blockquote
-                  key={t.author}
-                  className="border-l-2 border-[#B69457] pl-6 flex flex-col justify-between"
-                >
-                  <p className="font-editorial text-[20px] text-[#20332F] leading-[1.5]">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                  <footer className="mt-6">
-                    <div className="text-sm font-semibold text-[#102B27]">
-                      {t.author}
-                    </div>
-                    <div className="text-[11px] uppercase tracking-[0.16em] text-[#52635F] mt-1">
-                      {t.event}
-                    </div>
-                  </footer>
-                </blockquote>
+              {TESTIMONIALS.map((t, idx) => (
+                <Reveal key={t.author} delay={idx * 90}>
+                  <blockquote className="h-full border-l-2 border-[#B69457] pl-6 flex flex-col justify-between">
+                    <p className="font-editorial text-[20px] text-[#20332F] leading-[1.5]">
+                      &ldquo;{t.quote}&rdquo;
+                    </p>
+                    <footer className="mt-6">
+                      <div className="text-sm font-semibold text-[#102B27]">
+                        {t.author}
+                      </div>
+                      <div className="text-[11px] uppercase tracking-[0.16em] text-[#52635F] mt-1">
+                        {t.event}
+                      </div>
+                    </footer>
+                  </blockquote>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -402,9 +448,13 @@ export default function HomePage() {
                 <span className="eyebrow text-[#8F6B29] block mb-2">
                   Common Questions
                 </span>
-                <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
-                  Frequently Asked Questions
-                </h2>
+                <SplitReveal
+                  as="h2"
+                  text="Frequently Asked"
+                  highlight="Questions"
+                  highlightClassName="text-[#8F6B29]"
+                  className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]"
+                />
               </div>
               <Link
                 href="/faq"
@@ -425,13 +475,17 @@ export default function HomePage() {
         className="bg-[#EFEAE0] text-[#20332F] py-14 sm:py-24 px-4 sm:px-10 lg:px-14 border-t border-[#20332F]/10"
       >
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <span className="eyebrow text-[#8F6B29] block mb-2">
               Private Consultation
             </span>
-            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
-              Begin planning your celebration.
-            </h2>
+            <SplitReveal
+              as="h2"
+              text="Begin planning your"
+              highlight="celebration."
+              highlightClassName="text-[#8F6B29]"
+              className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]"
+            />
             <p className="mt-4 text-[15px] text-[#52635F] leading-[1.9]">
               Share your event date, venue thoughts, and guest count. Our team
               in {BRAND.location} will prepare a tailored consultation.
@@ -457,13 +511,16 @@ export default function HomePage() {
                 />
               </div>
             </div>
-          </div>
+          </Reveal>
 
           <div className="lg:col-span-7">
             <ConsultationForm />
           </div>
         </div>
       </section>
+
+      {/* EPIC.NET-INSPIRED OVERSIZED SVG RING CTA BAND */}
+      <EpicCtaBand />
     </div>
   );
 }

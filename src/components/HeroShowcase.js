@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import SplitReveal from "@/components/SplitReveal";
 import { BRAND } from "@/data/portfolioData";
 
 const HERO_SLIDES = [
@@ -133,15 +134,20 @@ export default function HeroShowcase() {
       {/* Editorial Foreground — Overlaid on Top of Image on Mobile, Tablet & Desktop */}
       <div className="relative z-20 w-full px-5 sm:px-10 lg:px-14 pt-24 pb-7 sm:pt-32 sm:pb-14 lg:pb-20">
         <div className="max-w-[1360px] mx-auto w-full flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-7 lg:gap-10">
-        <div className="max-w-2xl">
+        <div className="max-w-2xl animate-hero-fade">
           <span className="eyebrow text-[#DFC18A] block mb-2 sm:mb-3 drop-shadow-sm">
             Our Vision Statement
           </span>
 
-          <h1 className="text-[clamp(26px,7.2vw,72px)] text-[#F7F4ED] leading-[1.06] sm:leading-[1.04] tracking-[-0.02em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
-            To create no two events in the{" "}
-            <span className="text-[#DFC18A]">same way.</span>
-          </h1>
+          <SplitReveal
+            as="h1"
+            immediate
+            baseDelay={950}
+            stagger={75}
+            text="To create no two events in the"
+            highlight="same way."
+            className="text-[clamp(26px,7.2vw,72px)] text-[#F7F4ED] leading-[1.06] sm:leading-[1.04] tracking-[-0.02em] drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]"
+          />
 
           <p className="mt-3 sm:mt-5 text-[14px] sm:text-[16px] leading-[1.65] sm:leading-[1.8] text-[#F1EEE7] max-w-[560px] drop-shadow-[0_2px_12px_rgba(0,0,0,0.4)]">
             To curate each Event that shares its own story and meaning.
@@ -168,7 +174,7 @@ export default function HeroShowcase() {
         </div>
 
         {/* Right Editorial Promise, Featured Credit & Single Scroller */}
-        <div className="flex flex-col items-start lg:items-end gap-2.5 sm:gap-4 shrink-0 w-full lg:w-auto max-w-md lg:text-right">
+        <div className="flex flex-col items-start lg:items-end gap-2.5 sm:gap-4 shrink-0 w-full lg:w-auto max-w-md lg:text-right animate-hero-fade-delay">
           <div className="border-l-2 lg:border-l-0 lg:border-r-2 border-[#DFC18A]/80 pl-3 lg:pl-0 lg:pr-4">
             <p className="font-editorial text-[16px] sm:text-[22px] text-[#F7F4ED] leading-[1.3] drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]">
               Chennai’s one stop shop for all your Event Needs!
@@ -179,11 +185,14 @@ export default function HeroShowcase() {
           </div>
 
           <div className="flex items-center justify-between lg:flex-col lg:items-end gap-3 w-full lg:w-auto pt-0.5">
-            <div>
+            <div className="overflow-hidden">
               <span className="block text-[9px] sm:text-[11px] uppercase tracking-[0.2em] sm:tracking-[0.22em] text-[#DFC18A]/90 drop-shadow-sm">
                 Featured Frame
               </span>
-              <p className="font-editorial text-[13px] sm:text-[16px] text-[#F7F4ED]/90 mt-0.5 drop-shadow-sm">
+              <p
+                key={current.image}
+                className="animate-credit-reveal font-editorial text-[13px] sm:text-[16px] text-[#F7F4ED]/90 mt-0.5 drop-shadow-sm"
+              >
                 {current.credit}
               </p>
             </div>

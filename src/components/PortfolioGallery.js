@@ -3,6 +3,8 @@
 import { useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
+import SplitReveal from "@/components/SplitReveal";
 import {
   PORTFOLIO_CATEGORIES,
   PORTFOLIO_ITEMS,
@@ -60,7 +62,11 @@ export default function PortfolioGallery({
     <div>
       {/* Editorial Header Row: Title Left + Album Count Right */}
       <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-white/10">
-        <h2 className="text-3xl sm:text-4xl text-[#F7F4ED]">{heading}</h2>
+        <SplitReveal
+          as="h2"
+          text={heading}
+          className="text-3xl sm:text-4xl text-[#F7F4ED]"
+        />
         <span className="text-[11px] uppercase tracking-[0.2em] text-[#DFC18A]">
           {filteredItems.length}{" "}
           {filteredItems.length === 1 ? "Album" : "Albums"}
@@ -94,50 +100,70 @@ export default function PortfolioGallery({
         </div>
       )}
 
-      {/* Tight Architectural 3-Column Lookbook Grid (0px radius, 9px-10px gap, 1.38 aspect) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[10px]">
-        {filteredItems.map((item, idx) => (
-          <article
-            key={item.id}
-            onClick={() => setSelectedIndex(idx)}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setSelectedIndex(idx);
-              }
-            }}
-            className="group relative aspect-[1.38/1] overflow-hidden bg-[#183631] cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#DFC18A]"
-          >
-            <Image
-              src={item.image}
-              alt={item.title}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
-            />
+      {/* Seamless Edge-to-Edge Editorial Magazine Collage Grid (Zero Gap Between Photos) */}
+      <div className="columns-1 sm:columns-2 lg:columns-3 gap-0">
+        {filteredItems.map((item, idx) => {
+          const editorialAspects = [
+            "aspect-[4/5]",
+            "aspect-[4/3]",
+            "aspect-[1/1]",
+            "aspect-[16/10]",
+            "aspect-[3/4]",
+            "aspect-[3/2]",
+            "aspect-[5/6]",
+            "aspect-[4/3]",
+          ];
+          const aspectClass = editorialAspects[idx % editorialAspects.length];
 
-            {/* Bottom-Up Deep Forest Scrim */}
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  "linear-gradient(to top, rgba(8, 28, 25, 0.94) 0%, rgba(8, 28, 25, 0.45) 42%, transparent 72%)",
-              }}
-            />
+          return (
+            <Reveal
+              key={item.id}
+              variant="clip"
+              delay={(idx % 3) * 90}
+              className="m-0 break-inside-avoid"
+            >
+              <article
+                onClick={() => setSelectedIndex(idx)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedIndex(idx);
+                  }
+                }}
+                className={`group relative ${aspectClass} overflow-hidden bg-[#183631] cursor-pointer focus:outline-none focus:ring-1 focus:ring-[#DFC18A]`}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                />
 
-            {/* Flush Bottom Caption: Gold Eyebrow + White Editorial Title */}
-            <div className="absolute inset-x-0 bottom-0 px-4 sm:px-5 pb-4 sm:pb-5 pt-8 sm:pt-10">
-              <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#DFC18A] mb-1">
-                {item.category}
-              </span>
-              <h3 className="text-[20px] sm:text-[24px] leading-tight text-[#F7F4ED] group-hover:underline underline-offset-4 decoration-[#DFC18A]/80">
-                {item.title}
-              </h3>
-            </div>
-          </article>
-        ))}
+                {/* Bottom-Up Deep Forest Scrim */}
+                <div
+                  className="absolute inset-0 pointer-events-none transition-opacity duration-500 group-hover:opacity-90"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(8, 28, 25, 0.92) 0%, rgba(8, 28, 25, 0.38) 38%, transparent 68%)",
+                  }}
+                />
+
+                {/* Flush Bottom Caption: Gold Eyebrow + White Editorial Title */}
+                <div className="absolute inset-x-0 bottom-0 px-4 sm:px-5 pb-4 sm:pb-5 pt-8 sm:pt-10 transition-transform duration-500 ease-out group-hover:-translate-y-1">
+                  <span className="block text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#DFC18A] mb-1">
+                    {item.category}
+                  </span>
+                  <h3 className="text-[20px] sm:text-[23px] leading-tight text-[#F7F4ED] group-hover:underline underline-offset-4 decoration-[#DFC18A]/80">
+                    {item.title}
+                  </h3>
+                </div>
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
 
       {/* Sharp Architectural Lightbox Modal */}
@@ -147,7 +173,7 @@ export default function PortfolioGallery({
           onClick={() => setSelectedIndex(null)}
         >
           <div
-            className="relative w-full max-w-5xl max-h-[94dvh] overflow-y-auto bg-[#F7F4ED] text-[#20332F] border border-[#DFC18A]/40 grid grid-cols-1 lg:grid-cols-12"
+            className="animate-modal-in relative w-full max-w-5xl max-h-[94dvh] overflow-y-auto bg-[#F7F4ED] text-[#20332F] border border-[#DFC18A]/40 grid grid-cols-1 lg:grid-cols-12"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}

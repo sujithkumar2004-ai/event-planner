@@ -49,13 +49,13 @@ export default function Navbar() {
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5 sm:gap-4 min-w-0 shrink"
         >
-          <div className="relative w-11 h-11 sm:w-14 sm:h-14 shrink-0">
+          <div className="relative w-11 h-11 sm:w-14 sm:h-14 overflow-hidden border border-[#DFC18A]/50 bg-[#F7F4ED] shrink-0">
             <Image
               src={BRAND.logo}
               alt="Opulent Event Planners Logo"
               fill
               sizes="(max-width: 640px) 44px, 56px"
-              className="object-contain"
+              className="object-cover"
               priority
             />
           </div>
@@ -89,7 +89,15 @@ export default function Navbar() {
           })}
 
           <Link
-            href="/contact"
+            href="/contact#enquiry-form"
+            onClick={(e) => {
+              if (pathname === "/contact") {
+                e.preventDefault();
+                document
+                  .getElementById("enquiry-form")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
             className="ml-2 px-5 py-3 border border-[#DFC18A] text-[#DFC18A] hover:bg-[#DFC18A] hover:text-[#102B27] text-xs uppercase tracking-[0.18em] transition-colors"
           >
             Enquire Now
@@ -127,8 +135,16 @@ export default function Navbar() {
               );
             })}
             <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
+              href="/contact#enquiry-form"
+              onClick={(e) => {
+                setMobileOpen(false);
+                if (pathname === "/contact") {
+                  e.preventDefault();
+                  document
+                    .getElementById("enquiry-form")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
               className="mt-2 inline-flex justify-center px-5 py-3.5 border border-[#DFC18A] bg-[#DFC18A] text-[#102B27] text-xs uppercase tracking-[0.18em]"
             >
               Enquire Now
