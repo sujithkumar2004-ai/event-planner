@@ -58,10 +58,10 @@ export default function PortfolioGallery({
 
   return (
     <div>
-      {/* Editorial Header Row: Title Left + Album Count Right */}
+      {/* Editorial Header Row */}
       <div className="flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-white/10">
         <h2 className="text-3xl sm:text-4xl text-[#F7F4ED]">{heading}</h2>
-        <span className="text-[11px] uppercase tracking-[0.2em] text-[#DFC18A]">
+        <span className="text-xs uppercase tracking-[0.2em] text-[#DFC18A]">
           {filteredItems.length}{" "}
           {filteredItems.length === 1 ? "Album" : "Albums"}
         </span>
@@ -81,10 +81,10 @@ export default function PortfolioGallery({
                   setActiveCategory(category);
                   setSelectedIndex(null);
                 }}
-                className={`py-1 text-base sm:text-lg uppercase tracking-[0.12em] transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`py-1 font-editorial text-xs sm:text-[13px] uppercase tracking-[0.18em] transition-colors cursor-pointer bg-transparent border-0 ${
                   isActive
-                    ? "text-[#DFC18A] font-semibold underline underline-offset-8 decoration-[#DFC18A]"
-                    : "text-[#F7F4ED]/75 hover:text-[#DFC18A]"
+                    ? "text-[#E6C78B] underline underline-offset-8 decoration-[#E6C78B]"
+                    : "text-[#F7F4ED]/75 hover:text-[#E6C78B]"
                 }`}
               >
                 {category}
@@ -94,8 +94,8 @@ export default function PortfolioGallery({
         </div>
       )}
 
-      {/* Tight Architectural 3-Column Lookbook Grid (0px radius, 9px-10px gap, 1.38 aspect) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[10px]">
+      {/* 3-Column Lookbook Grid — Crisp, Legible Non-Elongated Titles */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {filteredItems.map((item, idx) => (
           <article
             key={item.id}
@@ -118,21 +118,19 @@ export default function PortfolioGallery({
               className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
             />
 
-            {/* Bottom-Up Deep Forest Scrim */}
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
                 background:
-                  "linear-gradient(to top, rgba(8, 28, 25, 0.94) 0%, rgba(8, 28, 25, 0.45) 42%, transparent 72%)",
+                  "linear-gradient(to top, rgba(6, 22, 19, 0.94) 0%, rgba(6, 22, 19, 0.56) 44%, transparent 74%)",
               }}
             />
 
-            {/* Flush Bottom Caption: Gold Eyebrow + White Editorial Title */}
             <div className="absolute inset-x-0 bottom-0 px-5 pb-5 pt-10">
-              <span className="block text-[11px] uppercase tracking-[0.18em] text-[#DFC18A] mb-1">
+              <span className="block text-[10px] uppercase tracking-[0.2em] text-[#E6C78B] mb-1 text-shadow-card">
                 {item.category}
               </span>
-              <h3 className="text-[22px] sm:text-[26px] leading-tight text-[#F7F4ED] group-hover:underline underline-offset-4 decoration-[#DFC18A]/80">
+              <h3 className="text-lg sm:text-xl leading-snug text-[#F7F4ED] font-medium text-shadow-card group-hover:underline underline-offset-4 decoration-[#E6C78B]/80">
                 {item.title}
               </h3>
             </div>
@@ -140,27 +138,25 @@ export default function PortfolioGallery({
         ))}
       </div>
 
-      {/* Sharp Architectural Lightbox Modal */}
+      {/* Editorial Lightbox Modal */}
       {activeItem && (
         <div
           className="fixed inset-0 z-[100] bg-[#081C19]/92 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
           onClick={() => setSelectedIndex(null)}
         >
           <div
-            className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#F7F4ED] text-[#20332F] border border-[#DFC18A]/40 grid grid-cols-1 lg:grid-cols-12"
+            className="relative w-full max-w-5xl max-h-[90vh] overflow-y-auto bg-[#F7F4ED] text-[#1C2D29] border border-[#DFC18A]/40 grid grid-cols-1 lg:grid-cols-12"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Close Button */}
             <button
               type="button"
               aria-label="Close album preview"
               onClick={() => setSelectedIndex(null)}
-              className="absolute top-4 right-4 z-20 px-3.5 py-2 bg-[#102B27] text-[#DFC18A] border border-[#DFC18A]/40 hover:bg-[#DFC18A] hover:text-[#102B27] text-[11px] uppercase tracking-[0.18em] cursor-pointer transition-colors"
+              className="absolute top-4 right-4 z-20 px-3.5 py-2 bg-[#102B27] text-[#DFC18A] hover:bg-[#DFC18A] hover:text-[#102B27] text-[11px] uppercase tracking-[0.18em] cursor-pointer transition-colors"
             >
               Close ×
             </button>
 
-            {/* Left Full-Bleed Image */}
             <div className="lg:col-span-7 relative min-h-[320px] sm:min-h-[460px] lg:min-h-[560px] bg-[#102B27]">
               <Image
                 src={activeItem.image}
@@ -181,11 +177,11 @@ export default function PortfolioGallery({
                           filteredItems.length
                       )
                     }
-                    className="text-[11px] uppercase tracking-[0.18em] text-[#F7F4ED] hover:text-[#DFC18A] cursor-pointer"
+                    className="text-xs uppercase tracking-[0.16em] text-[#F7F4ED] hover:text-[#DFC18A] cursor-pointer"
                   >
                     ← Previous
                   </button>
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#DFC18A]">
+                  <span className="text-xs uppercase tracking-[0.18em] text-[#DFC18A]">
                     {selectedIndex + 1} / {filteredItems.length}
                   </span>
                   <button
@@ -193,7 +189,7 @@ export default function PortfolioGallery({
                     onClick={() =>
                       setSelectedIndex((selectedIndex + 1) % filteredItems.length)
                     }
-                    className="text-[11px] uppercase tracking-[0.18em] text-[#F7F4ED] hover:text-[#DFC18A] cursor-pointer"
+                    className="text-xs uppercase tracking-[0.16em] text-[#F7F4ED] hover:text-[#DFC18A] cursor-pointer"
                   >
                     Next →
                   </button>
@@ -201,24 +197,23 @@ export default function PortfolioGallery({
               )}
             </div>
 
-            {/* Right Editorial Details */}
             <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
               <div>
-                <span className="eyebrow text-[#8F6B29]">
+                <span className="eyebrow text-[#9E7A3D]">
                   {activeItem.category}
                 </span>
-                <h3 className="text-3xl sm:text-4xl text-[#102B27] mt-2 leading-tight">
+                <h3 className="text-2xl sm:text-3xl text-[#102B27] mt-2 leading-snug">
                   {activeItem.title}
                 </h3>
-                <div className="text-[11px] uppercase tracking-[0.16em] text-[#52635F] mt-2">
+                <div className="text-xs uppercase tracking-[0.14em] text-[#52635F] mt-2">
                   {activeItem.location} · {activeItem.guestCount}
                 </div>
 
-                <p className="text-xl text-[#20332F] leading-relaxed mt-5">
+                <p className="text-sm text-[#1C2D29]/85 leading-relaxed mt-5">
                   {activeItem.description}
                 </p>
 
-                <div className="mt-6 pt-5 border-t border-[#20332F]/15">
+                <div className="mt-6 pt-5 border-t border-[#1C2D29]/12">
                   <span className="eyebrow text-[#52635F] block mb-3">
                     Curated Highlights
                   </span>
@@ -226,16 +221,16 @@ export default function PortfolioGallery({
                     {activeItem.highlights.map((hl) => (
                       <li
                         key={hl}
-                        className="flex items-start gap-2.5 text-sm text-[#20332F]"
+                        className="flex items-start gap-2.5 text-sm text-[#1C2D29]"
                       >
-                        <span className="text-[#B69457] mt-0.5">—</span>
+                        <span className="text-[#9E7A3D]">—</span>
                         <span>{hl}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-[#20332F]/15">
+                <div className="mt-6 pt-5 border-t border-[#1C2D29]/12">
                   <span className="eyebrow text-[#52635F] block mb-3">
                     Color Palette
                   </span>
@@ -244,7 +239,7 @@ export default function PortfolioGallery({
                       <span
                         key={hex}
                         style={{ backgroundColor: hex }}
-                        className="w-6 h-6 border border-[#20332F]/20"
+                        className="w-6 h-6 border border-[#1C2D29]/20"
                         title={hex}
                       />
                     ))}
@@ -252,13 +247,23 @@ export default function PortfolioGallery({
                 </div>
               </div>
 
-              <div className="mt-8 pt-5 border-t border-[#20332F]/15">
+              {/* Right-Aligned Editorial Action */}
+              <div className="mt-8 pt-5 border-t border-[#1C2D29]/12 flex justify-end">
                 <Link
                   href={`/contact?style=${encodeURIComponent(activeItem.title)}`}
                   onClick={() => setSelectedIndex(null)}
-                  className="w-full inline-flex items-center justify-center px-6 py-4 bg-[#102B27] text-[#DFC18A] hover:bg-[#DFC18A] hover:text-[#102B27] text-[11px] uppercase tracking-[0.2em] font-medium transition-colors"
+                  className="group inline-flex items-center gap-3.5 py-1 text-[#0F2C27] hover:text-[#8C692D] transition-colors"
                 >
-                  Enquire About This Style
+                  <span className="relative text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold">
+                    Enquire About This Style
+                    <span className="block h-[1px] bg-[#8C692D] mt-1 origin-left scale-x-50 group-hover:scale-x-100 transition-transform duration-300" />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="w-10 h-10 rounded-full bg-[#0F2C27] text-[#E6C78B] shadow-[0_6px_18px_rgba(15,44,39,0.22)] flex items-center justify-center text-base font-bold transition-transform duration-300 group-hover:scale-105 group-hover:translate-x-0.5"
+                  >
+                    →
+                  </span>
                 </Link>
               </div>
             </div>
