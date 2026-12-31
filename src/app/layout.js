@@ -1,13 +1,6 @@
-import { Tapestry } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-
-const tapestry = Tapestry({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400"],
-});
 
 export const metadata = {
   title: "Opulent Event Planners — We Plan, You Shine. | Chennai, India",
@@ -25,10 +18,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${tapestry.variable} h-full antialiased`}
-    >
+    <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col bg-[#102B27] text-[#F7F4ED]">
         <Navbar />
         <main className="flex-1">{children}</main>

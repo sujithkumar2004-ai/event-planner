@@ -21,26 +21,31 @@ export default async function ContactPage({ searchParams }) {
   return (
     <div className="bg-[#F7F4ED] text-[#20332F]">
       {/* Dark Forest Header Strip */}
-      <section className="bg-[#102B27] text-[#F7F4ED] pt-36 pb-16 px-6 sm:px-10 lg:px-14 border-b border-[#DFC18A]/25">
+      <section className="bg-[#102B27] text-[#F7F4ED] pt-28 sm:pt-36 pb-12 sm:pb-16 px-4 sm:px-10 lg:px-14 border-b border-[#DFC18A]/25">
         <div className="max-w-[1360px] mx-auto">
           <span className="eyebrow text-[#DFC18A] block mb-3">
             {BRAND.name} · {BRAND.location}
           </span>
-          <h1 className="text-5xl sm:text-6xl text-[#F7F4ED]">
+          <h1 className="text-[clamp(44px,5.5vw,72px)] text-[#F7F4ED] leading-[1.04]">
             Enquire Now
           </h1>
-          <p className="mt-3 text-2xl text-[#F7F4ED]/80 max-w-2xl">
+          <p className="mt-4 text-[16px] leading-[1.8] text-[#F1EEE7] max-w-[580px]">
             {BRAND.tagline} Connect directly with our founder or sales team, or
             share your event brief below.
           </p>
         </div>
       </section>
 
-      {/* Main Split Contact Layout */}
-      <section className="px-6 sm:px-10 lg:px-14 py-20">
-        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Direct Contacts */}
-          <div className="lg:col-span-5 space-y-6">
+      {/* Stacked Contact Layout: Enquiry Form on Top, Direct Leadership Contacts Below */}
+      <section className="px-4 sm:px-10 lg:px-14 py-12 sm:py-20">
+        <div className="max-w-4xl mx-auto flex flex-col gap-10 sm:gap-14">
+          {/* Top: Enquiry Form */}
+          <div className="w-full">
+            <ConsultationForm defaultStyle={style} />
+          </div>
+
+          {/* Below: Direct Contacts Stacked Vertically */}
+          <div className="w-full space-y-6">
             <div className="flex items-center gap-4 pb-6 border-b border-[#20332F]/15">
               <div className="relative w-16 h-16 overflow-hidden border border-[#B69457]/50 bg-[#F7F4ED] shrink-0">
                 <Image
@@ -52,7 +57,7 @@ export default async function ContactPage({ searchParams }) {
                 />
               </div>
               <div>
-                <div className="text-sm font-semibold text-[#102B27]">
+                <div className="text-base font-semibold text-[#102B27]">
                   {BRAND.name}
                 </div>
                 <div className="text-[11px] uppercase tracking-[0.18em] text-[#8F6B29] mt-0.5">
@@ -64,11 +69,11 @@ export default async function ContactPage({ searchParams }) {
             {LEADERSHIP_TEAM.map((person) => (
               <div
                 key={person.name}
-                className="bg-white border border-[#20332F]/15 p-7"
+                className="bg-white border border-[#20332F]/15 p-5 sm:p-7"
               >
                 <span className="eyebrow text-[#8F6B29]">{person.role}</span>
-                <h2 className="text-3xl text-[#102B27] mt-1">{person.name}</h2>
-                <div className="mt-4 pt-4 border-t border-[#20332F]/10 flex items-center justify-between gap-4 text-sm">
+                <h2 className="text-[26px] sm:text-3xl text-[#102B27] mt-1">{person.name}</h2>
+                <div className="mt-4 pt-4 border-t border-[#20332F]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
                   <div className="space-y-1.5">
                     <a
                       href={person.phoneHref}
@@ -114,7 +119,7 @@ export default async function ContactPage({ searchParams }) {
               </div>
             ))}
 
-            <div className="bg-[#EFEAE0] border border-[#20332F]/12 p-7 flex items-center justify-between gap-4 text-sm">
+            <div className="bg-[#EFEAE0] border border-[#20332F]/12 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
               <div className="flex items-center gap-2.5 text-[#20332F]">
                 <MapPinIcon className="w-4 h-4 text-[#8F6B29] shrink-0" />
                 <span className="text-base">{BRAND.location}</span>
@@ -142,11 +147,6 @@ export default async function ContactPage({ searchParams }) {
                 </a>
               </div>
             </div>
-          </div>
-
-          {/* Right Form */}
-          <div className="lg:col-span-7">
-            <ConsultationForm defaultStyle={style} />
           </div>
         </div>
       </section>

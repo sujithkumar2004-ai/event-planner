@@ -57,25 +57,25 @@ export default function FaqAccordion({
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 className="w-full text-left flex items-start justify-between gap-6 cursor-pointer group"
               >
-                <div className="flex items-baseline gap-4 sm:gap-6">
-                  <span className="text-base tracking-[0.16em] text-[#8F6B29] font-semibold shrink-0">
+                <div className="flex items-baseline gap-3 sm:gap-6">
+                  <span className="text-[11px] tracking-[0.18em] text-[#8F6B29] shrink-0">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="text-2xl sm:text-3xl text-[#102B27] group-hover:text-[#8F6B29] transition-colors leading-snug">
+                  <h3 className="text-[18px] sm:text-[21px] text-[#102B27] group-hover:text-[#8F6B29] transition-colors leading-[1.35]">
                     {item.question}
                   </h3>
                 </div>
                 <span
                   aria-hidden="true"
-                  className="text-2xl text-[#8F6B29] shrink-0 leading-none pt-1"
+                  className="text-xl text-[#8F6B29] shrink-0 leading-none pt-1"
                 >
                   {isOpen ? "−" : "+"}
                 </span>
               </button>
 
               {isOpen && (
-                <div className="pl-10 sm:pl-12 pr-4 pt-4">
-                  <p className="text-xl sm:text-2xl text-[#52635F] leading-relaxed max-w-3xl">
+                <div className="pl-0 sm:pl-12 pr-2 sm:pr-4 pt-3">
+                  <p className="text-[14px] text-[#52635F] leading-[1.8] max-w-[760px]">
                     {item.answer}
                   </p>
                 </div>

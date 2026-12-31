@@ -17,7 +17,7 @@ export default function ServicesPage() {
   return (
     <div className="bg-[#F7F4ED] text-[#20332F]">
       {/* Dark Forest Editorial Banner */}
-      <section className="relative min-h-[340px] sm:min-h-[400px] flex items-end px-6 sm:px-10 lg:px-14 pt-32 pb-14 overflow-hidden bg-[#081C19] text-[#F7F4ED]">
+      <section className="relative min-h-[280px] sm:min-h-[400px] flex items-end px-4 sm:px-10 lg:px-14 pt-28 sm:pt-32 pb-12 sm:pb-14 overflow-hidden bg-[#081C19] text-[#F7F4ED]">
         <Image
           src="/images/chandelier-draping.jpg"
           alt="Opulent Event Planners bespoke silk ceiling draping and crystal chandeliers"
@@ -38,24 +38,24 @@ export default function ServicesPage() {
           <span className="eyebrow text-[#DFC18A] block mb-3">
             {BRAND.name} · {BRAND.location}
           </span>
-          <h1 className="text-5xl sm:text-6xl lg:text-[72px] text-[#F7F4ED] leading-[1.04]">
+          <h1 className="text-[clamp(44px,6vw,78px)] text-[#F7F4ED] leading-[1.04]">
             We Plan, <span className="text-[#DFC18A]">You Shine.</span>
           </h1>
-          <p className="mt-4 text-2xl text-[#F7F4ED]/85 max-w-2xl">
+          <p className="mt-4 text-[16px] leading-[1.8] text-[#F1EEE7] max-w-2xl">
             {BRAND.specialties.join(" · ")}
           </p>
         </div>
       </section>
 
       {/* Complete 13-Point Services Checklist */}
-      <section className="px-6 sm:px-10 lg:px-14 py-20 border-b border-[#20332F]/15">
+      <section className="px-4 sm:px-10 lg:px-14 py-14 sm:py-20 border-b border-[#20332F]/15">
         <div className="max-w-[1360px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <span className="eyebrow text-[#8F6B29] block mb-2">
               End-to-End Scope
             </span>
-            <h2 className="text-4xl sm:text-5xl text-[#102B27]">
+            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
               Our Services
             </h2>
           </div>
@@ -79,7 +79,7 @@ export default function ServicesPage() {
               <span className="text-[11px] tracking-[0.18em] text-[#8F6B29] font-medium shrink-0">
                 {String(idx + 1).padStart(2, "0")}
               </span>
-              <p className="text-xl text-[#20332F] leading-snug">{item}</p>
+              <p className="text-[15px] text-[#20332F] leading-[1.6]">{item}</p>
             </li>
           ))}
         </ul>
@@ -87,8 +87,8 @@ export default function ServicesPage() {
       </section>
 
       {/* Alternating Service Deep-Dives */}
-      <section className="px-6 sm:px-10 lg:px-14 py-20">
-        <div className="max-w-[1360px] mx-auto space-y-20">
+      <section className="px-4 sm:px-10 lg:px-14 py-14 sm:py-20">
+        <div className="max-w-[1360px] mx-auto space-y-14 sm:space-y-20">
         {SERVICES.map((service, index) => {
           const reversed = index % 2 === 1;
           return (
@@ -114,10 +114,10 @@ export default function ServicesPage() {
                 <span className="eyebrow text-[#8F6B29]">
                   {service.number} · {service.tagline}
                 </span>
-                <h2 className="text-4xl text-[#102B27] mt-2">
+                <h2 className="text-[clamp(28px,3.2vw,40px)] text-[#102B27] mt-2 leading-[1.15]">
                   {service.title}
                 </h2>
-                <p className="text-2xl text-[#52635F] leading-relaxed mt-4">
+                <p className="text-[15px] text-[#52635F] leading-[1.9] mt-4">
                   {service.description}
                 </p>
 
@@ -149,22 +149,22 @@ export default function ServicesPage() {
       </section>
 
       {/* Forest Process Band */}
-      <section className="bg-[#102B27] text-[#F7F4ED] py-20 px-6 sm:px-10 lg:px-14">
+      <section className="bg-[#102B27] text-[#F7F4ED] py-14 sm:py-20 px-4 sm:px-10 lg:px-14">
         <div className="max-w-[1360px] mx-auto">
           <span className="eyebrow text-[#DFC18A] block mb-2">
             Our Planning Workflow
           </span>
-          <h2 className="text-4xl sm:text-5xl text-[#F7F4ED] mb-12">
+          <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#F7F4ED] mb-12 leading-[1.12]">
             Designed for Effortless Peace of Mind
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {PROCESS_STEPS.map((s) => (
               <div key={s.step} className="border-t border-[#DFC18A]/40 pt-5">
                 <span className="eyebrow text-[#DFC18A]">Step {s.step}</span>
-                <h3 className="text-2xl text-[#F7F4ED] mt-2 mb-3">
+                <h3 className="text-[22px] text-[#F7F4ED] mt-2 mb-3">
                   {s.title}
                 </h3>
-                <p className="text-xl text-[#F7F4ED]/80 leading-relaxed">
+                <p className="text-[14px] text-[#F7F4ED]/80 leading-[1.75]">
                   {s.description}
                 </p>
               </div>

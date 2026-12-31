@@ -13,7 +13,7 @@ export default function FaqPage() {
   return (
     <div className="bg-[#F7F4ED] text-[#20332F]">
       {/* HD Deep Forest Banner */}
-      <section className="relative min-h-[340px] sm:min-h-[400px] flex items-end px-6 sm:px-10 lg:px-14 pt-32 pb-14 overflow-hidden bg-[#081C19] text-[#F7F4ED]">
+      <section className="relative min-h-[280px] sm:min-h-[400px] flex items-end px-4 sm:px-10 lg:px-14 pt-28 sm:pt-32 pb-12 sm:pb-14 overflow-hidden bg-[#081C19] text-[#F7F4ED]">
         <Image
           src="/images/floral-stage-aisle.jpg"
           alt="Opulent Event Planners floral wedding stage"
@@ -34,10 +34,10 @@ export default function FaqPage() {
           <span className="eyebrow text-[#DFC18A] block mb-3">
             {BRAND.name} · {BRAND.location}
           </span>
-          <h1 className="text-5xl sm:text-6xl lg:text-[72px] text-[#F7F4ED] leading-[1.04]">
+          <h1 className="text-[clamp(44px,6vw,78px)] text-[#F7F4ED] leading-[1.04]">
             Frequently Asked <span className="text-[#DFC18A]">Questions</span>
           </h1>
-          <p className="mt-4 text-2xl text-[#F7F4ED]/90 max-w-2xl">
+          <p className="mt-4 text-[16px] leading-[1.8] text-[#F1EEE7] max-w-[580px]">
             Everything you need to know about planning your wedding, social
             celebration, corporate gala, PR event, or workshop with us.
           </p>
@@ -45,22 +45,22 @@ export default function FaqPage() {
       </section>
 
       {/* Interactive FAQ Section */}
-      <section className="px-6 sm:px-10 lg:px-14 py-20">
-        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <section className="px-4 sm:px-10 lg:px-14 py-14 sm:py-20">
+        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div className="lg:col-span-8">
             <FaqAccordion showFilters />
           </div>
 
           {/* Right Direct Concierge Box */}
-          <aside className="lg:col-span-4 bg-white border border-[#20332F]/15 border-t-[3px] border-t-[#102B27] p-8 space-y-6">
+          <aside className="lg:col-span-4 bg-white border border-[#20332F]/15 border-t-[3px] border-t-[#102B27] p-6 sm:p-8 space-y-6">
             <div>
               <span className="eyebrow text-[#8F6B29] block">
                 Still Have Questions?
               </span>
-              <h2 className="text-3xl text-[#102B27] mt-1">
+              <h2 className="text-[26px] text-[#102B27] mt-1 leading-[1.2]">
                 Speak directly with our team
               </h2>
-              <p className="text-xl text-[#52635F] mt-3 leading-relaxed">
+              <p className="text-[14px] text-[#52635F] mt-3 leading-[1.8]">
                 Every celebration is unique. Reach out to Chelsea or Sudhakar
                 for a personal walkthrough of venues, timelines, and bespoke
                 mood boards.
@@ -97,7 +97,7 @@ export default function FaqPage() {
               href="/contact"
               className="group w-full inline-flex items-stretch justify-between bg-[#102B27] border-b-2 border-[#DFC18A] text-[#F7F4ED] hover:bg-[#183631] transition-colors"
             >
-              <span className="px-6 py-3.5 text-lg tracking-[0.12em] uppercase">
+              <span className="px-6 py-3.5 text-[11px] tracking-[0.18em] uppercase">
                 Enquire Now
               </span>
               <span

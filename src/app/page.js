@@ -23,16 +23,16 @@ export default function HomePage() {
       <HeroShowcase />
 
       {/* WARM IVORY EDITORIAL STATEMENT */}
-      <section className="bg-[#F7F4ED] text-[#20332F] py-20 sm:py-28 px-6 sm:px-10 lg:px-14">
+      <section className="bg-[#F7F4ED] text-[#20332F] py-14 sm:py-28 px-4 sm:px-10 lg:px-14">
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-5">
             <span className="eyebrow text-[#8F6B29] block mb-3">
               {BRAND.specialties.join(" · ")}
             </span>
-            <h2 className="text-4xl sm:text-5xl text-[#102B27] leading-[1.1]">
+            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
               Spaces made for unforgettable moments.
             </h2>
-            <p className="mt-6 text-2xl text-[#20332F]/85 leading-relaxed">
+            <p className="mt-6 text-[15px] text-[#52635F] leading-[1.9]">
               Founded by Chelsea Rawlin in Chennai, Opulent Event Planners
               curates every chapter of your celebration—from scouting venues and
               building mood boards to decorators, florists, caterers, guest
@@ -53,7 +53,7 @@ export default function HomePage() {
                 <div className="text-[11px] uppercase tracking-[0.2em] text-[#8F6B29] font-medium">
                   {BRAND.name}
                 </div>
-                <p className="text-xl text-[#20332F] mt-0.5">
+                <p className="font-editorial text-[16px] text-[#20332F] mt-0.5">
                   {BRAND.tagline} · {BRAND.location}
                 </p>
               </div>
@@ -96,7 +96,7 @@ export default function HomePage() {
       </section>
 
       {/* DEEP FOREST CURATED PORTFOLIO LOOKBOOK */}
-      <section className="bg-[#102B27] text-[#F7F4ED] py-20 sm:py-24 px-6 sm:px-10 lg:px-14">
+      <section className="bg-[#102B27] text-[#F7F4ED] py-14 sm:py-24 px-4 sm:px-10 lg:px-14">
         <div className="max-w-[1360px] mx-auto">
           <PortfolioGallery
             heading="Selected Celebrations"
@@ -116,17 +116,17 @@ export default function HomePage() {
       </section>
 
       {/* WARM IVORY — COMPLETE 13-POINT SERVICES & CAPABILITIES */}
-      <section className="bg-[#F7F4ED] text-[#20332F] py-20 sm:py-28 px-6 sm:px-10 lg:px-14">
+      <section className="bg-[#F7F4ED] text-[#20332F] py-14 sm:py-28 px-4 sm:px-10 lg:px-14">
         <div className="max-w-[1360px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-[#20332F]/15">
             <div className="lg:col-span-4">
               <span className="eyebrow text-[#8F6B29] block mb-3">
                 Our Services
               </span>
-              <h2 className="text-4xl sm:text-5xl text-[#102B27] leading-[1.08]">
+              <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
                 We Plan, <span className="text-[#8F6B29]">You Shine.</span>
               </h2>
-              <p className="mt-5 text-2xl text-[#52635F] leading-relaxed">
+              <p className="mt-5 text-[15px] text-[#52635F] leading-[1.9]">
                 From first venue walkthrough to final guest departure, every
                 detail is handled by one dedicated team.
               </p>
@@ -148,7 +148,7 @@ export default function HomePage() {
                     <span className="text-[11px] tracking-[0.16em] text-[#8F6B29] font-medium shrink-0">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <p className="text-xl text-[#20332F] leading-snug">
+                    <p className="text-[15px] text-[#20332F] leading-[1.6]">
                       {service}
                     </p>
                   </li>
@@ -178,10 +178,10 @@ export default function HomePage() {
                     <span className="eyebrow text-[#8F6B29]">
                       {service.number} · {service.tagline}
                     </span>
-                    <h3 className="text-3xl text-[#102B27] mt-2">
+                    <h3 className="text-[25px] text-[#102B27] mt-2 leading-[1.25]">
                       {service.title}
                     </h3>
-                    <p className="text-xl text-[#52635F] mt-3 leading-relaxed">
+                    <p className="text-[14px] text-[#52635F] mt-3 leading-[1.75]">
                       {service.description}
                     </p>
                   </div>
@@ -193,14 +193,14 @@ export default function HomePage() {
       </section>
 
       {/* DEEP FOREST — 4-COLUMN VISUAL TOUCHPOINT STRIP (Portrait 4:5 Lookbook) */}
-      <section className="bg-[#102B27] text-[#F7F4ED] py-20 px-6 sm:px-10 lg:px-14 border-t border-white/10">
+      <section className="bg-[#102B27] text-[#F7F4ED] py-14 sm:py-20 px-4 sm:px-10 lg:px-14 border-t border-white/10">
         <div className="max-w-[1360px] mx-auto">
           <div className="flex flex-wrap items-baseline justify-between gap-4 pb-6">
             <div>
               <span className="eyebrow text-[#DFC18A] block mb-2">
                 360° Event Craft
               </span>
-              <h2 className="text-3xl sm:text-4xl text-[#F7F4ED]">
+              <h2 className="text-[clamp(30px,3.8vw,46px)] text-[#F7F4ED] leading-[1.12]">
                 Every Detail, Curated
               </h2>
             </div>
@@ -233,11 +233,11 @@ export default function HomePage() {
                       "linear-gradient(to top, rgba(8,28,25,0.9) 0%, rgba(8,28,25,0.2) 45%, transparent 100%)",
                   }}
                 />
-                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                  <span className="block text-[10px] uppercase tracking-[0.2em] text-[#DFC18A]">
+                <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5">
+                  <span className="block text-[9px] sm:text-[10px] uppercase tracking-[0.18em] sm:tracking-[0.2em] text-[#DFC18A]">
                     {item.tag}
                   </span>
-                  <h3 className="text-xl sm:text-2xl text-[#F7F4ED] mt-1">
+                  <h3 className="text-[16px] sm:text-[22px] text-[#F7F4ED] mt-1 leading-[1.25]">
                     {item.title}
                   </h3>
                 </div>
@@ -248,14 +248,14 @@ export default function HomePage() {
       </section>
 
       {/* WARM IVORY — LEADERSHIP & PROCESS */}
-      <section className="bg-[#F7F4ED] text-[#20332F] py-20 sm:py-28 px-6 sm:px-10 lg:px-14">
+      <section className="bg-[#F7F4ED] text-[#20332F] py-14 sm:py-28 px-4 sm:px-10 lg:px-14">
         <div className="max-w-[1360px] mx-auto">
           {/* Leadership */}
           <div className="pb-20 border-b border-[#20332F]/15">
             <span className="eyebrow text-[#8F6B29] block mb-2">
               Leadership · {BRAND.location}
             </span>
-            <h2 className="text-4xl sm:text-5xl text-[#102B27] mb-12">
+            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] mb-12 leading-[1.12]">
               Meet Our Team
             </h2>
 
@@ -267,16 +267,16 @@ export default function HomePage() {
                 >
                   <div>
                     <span className="eyebrow text-[#8F6B29]">{person.role}</span>
-                    <h3 className="text-4xl text-[#102B27] mt-1">
+                    <h3 className="text-[28px] text-[#102B27] mt-1">
                       {person.name}
                     </h3>
                     <div className="w-12 h-[1px] bg-[#B69457] my-5" />
-                    <p className="text-xl text-[#52635F] leading-relaxed">
+                    <p className="text-[14px] text-[#52635F] leading-[1.8]">
                       {person.bio}
                     </p>
                   </div>
 
-                  <div className="mt-8 pt-5 border-t border-[#20332F]/10 flex items-center justify-between gap-4 text-sm">
+                  <div className="mt-7 sm:mt-8 pt-5 border-t border-[#20332F]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
                     <div className="space-y-1.5">
                       <a
                         href={person.phoneHref}
@@ -329,17 +329,17 @@ export default function HomePage() {
             <span className="eyebrow text-[#8F6B29] block mb-2">
               How We Work
             </span>
-            <h2 className="text-4xl sm:text-5xl text-[#102B27] mb-12">
+            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] mb-12 leading-[1.12]">
               From Mood Board to Celebration
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
               {PROCESS_STEPS.map((s) => (
                 <div key={s.step} className="border-t border-[#B69457] pt-5">
                   <span className="eyebrow text-[#8F6B29]">Step {s.step}</span>
-                  <h3 className="text-2xl text-[#102B27] mt-2 mb-3">
+                  <h3 className="text-[22px] text-[#102B27] mt-2 mb-3">
                     {s.title}
                   </h3>
-                  <p className="text-xl text-[#52635F] leading-relaxed">
+                  <p className="text-[14px] text-[#52635F] leading-[1.75]">
                     {s.description}
                   </p>
                 </div>
@@ -352,7 +352,7 @@ export default function HomePage() {
             <span className="eyebrow text-[#8F6B29] block mb-2">
               Client Words
             </span>
-            <h2 className="text-4xl sm:text-5xl text-[#102B27] mb-12">
+            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] mb-12 leading-[1.12]">
               Stories From Our Hosts
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -361,7 +361,7 @@ export default function HomePage() {
                   key={t.author}
                   className="border-l-2 border-[#B69457] pl-6 flex flex-col justify-between"
                 >
-                  <p className="text-2xl text-[#20332F] leading-snug">
+                  <p className="font-editorial text-[20px] text-[#20332F] leading-[1.5]">
                     &ldquo;{t.quote}&rdquo;
                   </p>
                   <footer className="mt-6">
@@ -384,13 +384,13 @@ export default function HomePage() {
                 <span className="eyebrow text-[#8F6B29] block mb-2">
                   Common Questions
                 </span>
-                <h2 className="text-4xl sm:text-5xl text-[#102B27]">
+                <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
                   Frequently Asked Questions
                 </h2>
               </div>
               <Link
                 href="/faq"
-                className="text-lg uppercase tracking-[0.12em] text-[#102B27] hover:text-[#8F6B29] border-b border-[#8F6B29] pb-1 transition-colors"
+                className="text-[11px] uppercase tracking-[0.18em] text-[#102B27] hover:text-[#8F6B29] border-b border-[#8F6B29] pb-1.5 transition-colors"
               >
                 View All FAQs →
               </Link>
@@ -404,17 +404,17 @@ export default function HomePage() {
       {/* CONSULTATION SECTION */}
       <section
         id="consultation"
-        className="bg-[#EFEAE0] text-[#20332F] py-20 sm:py-24 px-6 sm:px-10 lg:px-14 border-t border-[#20332F]/10"
+        className="bg-[#EFEAE0] text-[#20332F] py-14 sm:py-24 px-4 sm:px-10 lg:px-14 border-t border-[#20332F]/10"
       >
         <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5">
             <span className="eyebrow text-[#8F6B29] block mb-2">
               Private Consultation
             </span>
-            <h2 className="text-4xl sm:text-5xl text-[#102B27] leading-tight">
+            <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
               Begin planning your celebration.
             </h2>
-            <p className="mt-4 text-2xl text-[#52635F] leading-relaxed">
+            <p className="mt-4 text-[15px] text-[#52635F] leading-[1.9]">
               Share your event date, venue thoughts, and guest count. Our team
               in {BRAND.location} will prepare a tailored consultation.
             </p>

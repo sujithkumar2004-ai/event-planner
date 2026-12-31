@@ -109,7 +109,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
         <h3 className="text-4xl sm:text-5xl text-[#F7F4ED] mt-2">
           Thank you, {formData.name || "Friend"}.
         </h3>
-        <p className="text-2xl text-[#F7F4ED]/85 mt-4 leading-relaxed">
+        <p className="text-[15px] text-[#F7F4ED]/85 mt-4 leading-[1.85]">
           Chelsea Rawlin, Sudhakar Samuel, and the {BRAND.name} team have
           received your enquiry. Expect a personal response within 12 hours —{" "}
           {BRAND.tagline}
@@ -187,15 +187,15 @@ export default function ConsultationForm({ defaultStyle = "" }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-[#20332F]/15 border-t-[3px] border-t-[#102B27] p-7 sm:p-10 space-y-8"
+      className="bg-white border border-[#20332F]/15 border-t-[3px] border-t-[#102B27] p-5 sm:p-10 space-y-7 sm:space-y-8"
     >
       {/* Concierge Header */}
-      <div className="pb-6 border-b border-[#20332F]/12 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div className="pb-5 sm:pb-6 border-b border-[#20332F]/12 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3">
         <div>
           <span className="eyebrow text-[#8F6B29] block">
             Private Event Brief
           </span>
-          <h3 className="text-3xl sm:text-4xl text-[#102B27] mt-1">
+          <h3 className="text-[26px] sm:text-[32px] text-[#102B27] mt-1 leading-tight">
             Tell us about your celebration
           </h3>
         </div>
@@ -206,17 +206,17 @@ export default function ConsultationForm({ defaultStyle = "" }) {
 
       {/* SECTION 01: VISUAL EVENT CATEGORY STRIP (5-Up Balanced Editorial Tiles) */}
       <div>
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <label className="eyebrow text-[#102B27]">
             01 · Event Category
           </label>
-          <span className="text-base uppercase tracking-[0.12em] text-[#8F6B29] font-semibold">
+          <span className="text-[11px] uppercase tracking-[0.14em] text-[#8F6B29] font-semibold">
             {selectedCategory}
           </span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-          {EVENT_CATEGORIES.map((category) => {
+          {EVENT_CATEGORIES.map((category, idx) => {
             const active = selectedCategory === category.id;
             return (
               <button
@@ -224,7 +224,11 @@ export default function ConsultationForm({ defaultStyle = "" }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`group relative aspect-[4/5] sm:aspect-[3/4] overflow-hidden text-left cursor-pointer transition-all duration-300 ${
+                className={`group relative ${
+                  idx === EVENT_CATEGORIES.length - 1
+                    ? "col-span-2 sm:col-span-1 aspect-[16/9] sm:aspect-[3/4]"
+                    : "aspect-[4/3] sm:aspect-[3/4]"
+                } overflow-hidden text-left cursor-pointer transition-all duration-300 ${
                   active
                     ? "ring-2 ring-[#102B27] ring-offset-2 ring-offset-white opacity-100"
                     : "opacity-75 hover:opacity-100"
@@ -273,16 +277,16 @@ export default function ConsultationForm({ defaultStyle = "" }) {
 
       {/* SECTION 02: SERVICES NEEDED (Clean Text-Only Editorial Toggles) */}
       <div>
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <label className="eyebrow text-[#102B27]">
             02 · Services You&apos;re Looking For
           </label>
-          <span className="text-base text-[#52635F]">
+          <span className="text-[12px] text-[#52635F]">
             {selectedServices.length} Selected
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-x-5 gap-y-2.5 pt-1">
+        <div className="flex flex-wrap gap-x-4 sm:gap-x-5 gap-y-2 pt-1">
           {SERVICE_OPTIONS.map((service) => {
             const active = selectedServices.includes(service);
             return (
@@ -291,7 +295,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => toggleService(service)}
-                className={`pb-1 text-lg tracking-[0.04em] border-b transition-colors cursor-pointer bg-transparent ${
+                className={`py-1 text-[14px] sm:text-[15px] tracking-[0.02em] border-b transition-colors cursor-pointer bg-transparent text-left ${
                   active
                     ? "text-[#102B27] border-[#8F6B29] font-semibold"
                     : "text-[#52635F]/80 border-transparent hover:text-[#102B27] hover:border-[#20332F]/30"
@@ -322,7 +326,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
               value={formData.name}
               onChange={handleChange}
               placeholder="Priya Sharma"
-              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
+              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-[16px] sm:text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
             />
           </div>
 
@@ -337,7 +341,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
               value={formData.phone}
               onChange={handleChange}
               placeholder="+91 99400 14000"
-              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
+              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-[16px] sm:text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
             />
           </div>
 
@@ -352,7 +356,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
               value={formData.email}
               onChange={handleChange}
               placeholder="priya@example.com"
-              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
+              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-[16px] sm:text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
             />
           </div>
 
@@ -366,7 +370,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
               value={formData.city}
               onChange={handleChange}
               placeholder="Chennai, Mahabalipuram, Destination"
-              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
+              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-[16px] sm:text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
             />
           </div>
 
@@ -379,7 +383,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
               name="date"
               value={formData.date}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-sm text-[#20332F] focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
+              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-[16px] sm:text-sm text-[#20332F] focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
             />
           </div>
 
@@ -391,7 +395,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
               name="guests"
               value={formData.guests}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-sm text-[#20332F] focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
+              className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-[16px] sm:text-sm text-[#20332F] focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors"
             >
               <option value="Under 100 Guests">Under 100 Guests (Intimate)</option>
               <option value="150 – 300 Guests">150 – 300 Guests</option>
@@ -411,7 +415,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
             value={formData.notes}
             onChange={handleChange}
             placeholder="Share your theme ideas, number of ceremonies, accommodation needs, or entertainment preferences..."
-            className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors resize-none"
+            className="w-full px-4 py-3 bg-[#F7F4ED] border border-[#20332F]/20 text-[16px] sm:text-sm text-[#20332F] placeholder:text-[#52635F]/60 focus:outline-none focus:border-[#8F6B29] focus:bg-white transition-colors resize-none"
           />
         </div>
       </div>

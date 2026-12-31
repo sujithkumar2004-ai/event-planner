@@ -18,9 +18,9 @@
   --color-gold: var(--gold);
   --color-ivory: var(--ivory);
   --color-ink: var(--ink);
-  --font-sans: var(--font-display), cursive, Georgia, serif;
-  --font-heading: var(--font-display), cursive, Georgia, serif;
-  --font-paragraph: var(--font-display), cursive, Georgia, serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-paragraph: Arial, Helvetica, sans-serif;
 }
 
 html {
@@ -33,7 +33,7 @@ html {
 body {
   background-color: var(--forest);
   color: var(--ivory);
-  font-family: var(--font-display), cursive, Georgia, serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -48,8 +48,21 @@ body {
   h4,
   h5,
   h6 {
-    font-family: var(--font-display), cursive, Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     font-weight: 400;
+  }
+
+  h1 {
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    line-height: 1.12;
+  }
+
+  h3 {
+    line-height: 1.25;
   }
 
   p,
@@ -60,7 +73,7 @@ body {
   input,
   select,
   textarea {
-    font-family: var(--font-display), cursive, Georgia, serif;
+    font-family: Arial, Helvetica, sans-serif;
     font-weight: 400;
   }
 }
@@ -71,15 +84,15 @@ body {
 }
 
 .font-editorial {
-  font-family: var(--font-display), cursive, Georgia, serif;
+  font-family: Georgia, "Times New Roman", serif;
   font-weight: 400;
 }
 
 .eyebrow {
-  font-family: var(--font-display), cursive, Georgia, serif;
-  font-size: 13px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
   line-height: 1.4;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   font-weight: 400;
 }

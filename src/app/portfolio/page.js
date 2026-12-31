@@ -12,7 +12,7 @@ export default function PortfolioPage() {
   return (
     <div className="bg-[#102B27] text-[#F7F4ED]">
       {/* Compact Left-Aligned Editorial Banner — Inspired by weddingchakra.com/portfolio.html */}
-      <section className="relative min-h-[340px] sm:min-h-[400px] flex items-end px-6 sm:px-10 lg:px-14 pt-32 pb-14 overflow-hidden bg-[#081C19]">
+      <section className="relative min-h-[280px] sm:min-h-[400px] flex items-end px-4 sm:px-10 lg:px-14 pt-28 sm:pt-32 pb-12 sm:pb-14 overflow-hidden bg-[#081C19]">
         <Image
           src="/images/royal-evening-pavilion.jpg"
           alt="Opulent Event Planners gilded damask outdoor chandelier pavilion"
@@ -34,14 +34,14 @@ export default function PortfolioPage() {
           <span className="eyebrow text-[#DFC18A] block mb-3">
             {BRAND.name} Portfolio
           </span>
-          <h1 className="text-5xl sm:text-6xl lg:text-[74px] text-[#F7F4ED] leading-[1.02] max-w-3xl">
-            Wedding Decor &amp; Celebrations
+          <h1 className="text-[clamp(44px,6vw,78px)] text-[#F7F4ED] leading-[1.04] max-w-3xl">
+            Events, Entertainment &amp; Celebrations
           </h1>
           <a
             href="#gallery"
             className="group mt-8 inline-flex items-stretch bg-[#0B211E]/75 backdrop-blur-md border-b-2 border-[#DFC18A] text-[#F7F4ED] hover:bg-[#102B27] transition-all duration-300"
           >
-            <span className="px-7 py-3.5 text-lg tracking-[0.12em] uppercase font-medium group-hover:text-[#DFC18A] transition-colors">
+            <span className="px-7 py-3.5 text-[11px] tracking-[0.18em] uppercase font-medium group-hover:text-[#DFC18A] transition-colors">
               Explore The Gallery
             </span>
             <span
@@ -57,7 +57,7 @@ export default function PortfolioPage() {
       {/* Continuous Deep Forest 3-Column Lookbook Grid */}
       <section
         id="gallery"
-        className="px-6 sm:px-10 lg:px-14 pt-10 pb-16"
+        className="px-4 sm:px-10 lg:px-14 pt-8 sm:pt-10 pb-14 sm:pb-16"
       >
         <div className="max-w-[1360px] mx-auto">
           <PortfolioGallery heading="Celebrations" showControls />
