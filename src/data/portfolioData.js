@@ -19,6 +19,7 @@ export const LEADERSHIP_TEAM = [
   {
     name: "Chelsea Rawlin",
     role: "Founder",
+    image: "/images/chelsea-portrait.jpg",
     phone: "+91 9940014000",
     phoneHref: "tel:+919940014000",
     alternatePhone: null,

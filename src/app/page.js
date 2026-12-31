@@ -22,12 +22,15 @@ export default function HomePage() {
       {/* HERO — High-Clarity Full-Viewport Editorial Showcase */}
       <HeroShowcase />
 
-      {/* WARM IVORY EDITORIAL STATEMENT */}
-      <section className="bg-[#F7F4ED] text-[#20332F] py-14 sm:py-28 px-4 sm:px-10 lg:px-14">
-        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      {/* WARM IVORY ABOUT US & FOUNDER EDITORIAL STATEMENT */}
+      <section
+        id="about"
+        className="bg-[#F7F4ED] text-[#20332F] py-14 sm:py-28 px-4 sm:px-10 lg:px-14"
+      >
+        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           <div className="lg:col-span-5">
             <span className="eyebrow text-[#8F6B29] block mb-3">
-              {BRAND.specialties.join(" · ")}
+              About Us · {BRAND.specialties.join(" · ")}
             </span>
             <h2 className="text-[clamp(34px,4.3vw,56px)] text-[#102B27] leading-[1.12]">
               Spaces made for unforgettable moments.
@@ -60,33 +63,33 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Sharp Architectural 3-Image Editorial Composition */}
+          {/* Sharp Architectural 3-Image Editorial Composition Featuring Founder */}
           <div className="lg:col-span-7 grid grid-cols-12 gap-3">
-            <div className="col-span-7 relative aspect-[3/4] bg-[#183631]">
+            <div className="col-span-12 sm:col-span-7 relative aspect-[4/5] bg-[#F4F3EE] border border-[#B69457]/30 overflow-hidden">
               <Image
-                src="/images/floral-stage-aisle.jpg"
-                alt="Architectural white floral stage and illuminated aisle"
+                src="/images/founder-chelsea-clean.jpg"
+                alt="Meet the Founder — Chelsea Rawlin, Opulent Event Planners"
                 fill
-                sizes="(max-width: 1024px) 60vw, 35vw"
-                className="object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 60vw, 35vw"
+                className="object-cover object-center"
               />
             </div>
-            <div className="col-span-5 grid grid-rows-2 gap-3">
-              <div className="relative bg-[#183631]">
+            <div className="col-span-12 sm:col-span-5 grid grid-cols-2 sm:grid-cols-1 sm:grid-rows-2 gap-3">
+              <div className="relative aspect-[4/3] sm:aspect-auto bg-[#183631]">
                 <Image
                   src="/images/candelabra-tablescape.jpg"
                   alt="Emerald and gold candelabra wedding reception dining"
                   fill
-                  sizes="(max-width: 1024px) 40vw, 25vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 40vw, 25vw"
                   className="object-cover"
                 />
               </div>
-              <div className="relative bg-[#183631]">
+              <div className="relative aspect-[4/3] sm:aspect-auto bg-[#183631]">
                 <Image
                   src="/images/bespoke-stationery.jpg"
                   alt="Bespoke wedding invitations with wax seals and sage silk"
                   fill
-                  sizes="(max-width: 1024px) 40vw, 25vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 40vw, 25vw"
                   className="object-cover"
                 />
               </div>
@@ -266,10 +269,25 @@ export default function HomePage() {
                   className="bg-white border border-[#20332F]/15 p-8 sm:p-10 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="eyebrow text-[#8F6B29]">{person.role}</span>
-                    <h3 className="text-[28px] text-[#102B27] mt-1">
-                      {person.name}
-                    </h3>
+                    <div className="flex items-center gap-4 sm:gap-5">
+                      {person.image && (
+                        <div className="relative w-16 h-20 sm:w-20 sm:h-24 shrink-0 overflow-hidden border border-[#B69457]/45 bg-[#F7F4ED]">
+                          <Image
+                            src={person.image}
+                            alt={`${person.name} — ${person.role}`}
+                            fill
+                            sizes="80px"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                      )}
+                      <div>
+                        <span className="eyebrow text-[#8F6B29]">{person.role}</span>
+                        <h3 className="text-[28px] text-[#102B27] mt-1">
+                          {person.name}
+                        </h3>
+                      </div>
+                    </div>
                     <div className="w-12 h-[1px] bg-[#B69457] my-5" />
                     <p className="text-[14px] text-[#52635F] leading-[1.8]">
                       {person.bio}
