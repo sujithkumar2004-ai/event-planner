@@ -65,7 +65,6 @@ const HERO_SLIDES = [
 
 export default function HeroShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   const goPrev = () => {
     setActiveIndex(
@@ -78,21 +77,16 @@ export default function HeroShowcase() {
   };
 
   useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5000);
-    return () => clearInterval(timer);
-  }, [paused]);
+    return () => clearTimeout(timer);
+  }, [activeIndex]);
 
   const current = HERO_SLIDES[activeIndex];
 
   return (
-    <section
-      className="relative min-h-[500px] sm:min-h-[600px] lg:min-h-[100svh] flex items-end bg-[#081C19] overflow-hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
+    <section className="relative min-h-[500px] sm:min-h-[600px] lg:min-h-[100svh] flex items-end bg-[#081C19] overflow-hidden">
       {/* Full-Bleed Responsive Photography Stack on ALL Screen Sizes */}
       <div className="absolute inset-0 overflow-hidden bg-[#081C19]">
         {HERO_SLIDES.map((slide, idx) => {

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import FaqAccordion from "@/components/FaqAccordion";
+import { PhoneIcon, WhatsAppIcon } from "@/components/Icons";
 import { BRAND, LEADERSHIP_TEAM } from "@/data/portfolioData";
 
 export const metadata = {
@@ -67,27 +68,40 @@ export default function FaqPage() {
               </p>
             </div>
 
-            <div className="space-y-4 pt-4 border-t border-[#20332F]/12">
+            <div className="divide-y divide-[#20332F]/10 border-t border-[#20332F]/12">
               {LEADERSHIP_TEAM.map((person) => (
-                <div key={person.name}>
-                  <span className="block text-sm uppercase tracking-[0.14em] text-[#8F6B29] font-semibold">
-                    {person.name} · {person.role}
-                  </span>
-                  <div className="text-lg text-[#102B27] mt-0.5 space-x-2">
-                    <a href={person.phoneHref} className="hover:text-[#8F6B29]">
-                      {person.phone}
+                <div
+                  key={person.name}
+                  className="py-4 flex items-center justify-between gap-4"
+                >
+                  <div className="min-w-0">
+                    <span className="block text-[10px] uppercase tracking-[0.18em] text-[#8F6B29]">
+                      {person.role}
+                    </span>
+                    <span className="block font-editorial text-[19px] text-[#102B27] mt-0.5 leading-snug">
+                      {person.name}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <a
+                      href={person.phoneHref}
+                      aria-label={`Call ${person.name} at ${person.phone}`}
+                      title={`Call ${person.phone}`}
+                      className="w-9 h-9 border border-[#20332F]/20 text-[#102B27] hover:bg-[#102B27] hover:text-[#DFC18A] hover:border-[#102B27] flex items-center justify-center transition-colors"
+                    >
+                      <PhoneIcon className="w-4 h-4" />
                     </a>
-                    {person.alternatePhone && (
-                      <>
-                        <span>·</span>
-                        <a
-                          href={person.alternatePhoneHref}
-                          className="hover:text-[#8F6B29]"
-                        >
-                          {person.alternatePhone}
-                        </a>
-                      </>
-                    )}
+                    <a
+                      href={`https://wa.me/${person.phone.replace(/[^0-9]/g, "")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`WhatsApp ${person.name}`}
+                      title={`WhatsApp ${person.phone}`}
+                      className="w-9 h-9 border border-[#20332F]/20 text-[#102B27] hover:bg-[#102B27] hover:text-[#DFC18A] hover:border-[#102B27] flex items-center justify-center transition-colors"
+                    >
+                      <WhatsAppIcon className="w-4 h-4" />
+                    </a>
                   </div>
                 </div>
               ))}
