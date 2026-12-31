@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/portfolio", label: "Portfolio" },
   { href: "/services", label: "Services" },
+  { href: "/faq", label: "FAQs" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -19,7 +20,10 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const hasPhotoHero =
-    pathname === "/" || pathname === "/portfolio" || pathname === "/services";
+    pathname === "/" ||
+    pathname === "/portfolio" ||
+    pathname === "/services" ||
+    pathname === "/faq";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);

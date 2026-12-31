@@ -1,0 +1,115 @@
+import Image from "next/image";
+import Link from "next/link";
+import FaqAccordion from "@/components/FaqAccordion";
+import { BRAND, LEADERSHIP_TEAM } from "@/data/portfolioData";
+
+export const metadata = {
+  title: "FAQs — Opulent Event Planners | Chennai, India",
+  description:
+    "Frequently asked questions about wedding planning, social events, corporate galas, PR events, workshops, venues, mood boards, and logistics with Opulent Event Planners.",
+};
+
+export default function FaqPage() {
+  return (
+    <div className="bg-[#F7F4ED] text-[#20332F]">
+      {/* HD Deep Forest Banner */}
+      <section className="relative min-h-[340px] sm:min-h-[400px] flex items-end px-6 sm:px-10 lg:px-14 pt-32 pb-14 overflow-hidden bg-[#081C19] text-[#F7F4ED]">
+        <Image
+          src="/images/floral-stage-aisle.jpg"
+          alt="Opulent Event Planners floral wedding stage"
+          fill
+          priority
+          unoptimized
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgba(8, 28, 25, 0.82) 0%, rgba(8, 28, 25, 0.42) 52%, rgba(8, 28, 25, 0.1) 100%)",
+          }}
+        />
+        <div className="relative z-10 max-w-[1360px] mx-auto w-full">
+          <span className="eyebrow text-[#DFC18A] block mb-3">
+            {BRAND.name} · {BRAND.location}
+          </span>
+          <h1 className="text-5xl sm:text-6xl lg:text-[72px] text-[#F7F4ED] leading-[1.04]">
+            Frequently Asked <span className="text-[#DFC18A]">Questions</span>
+          </h1>
+          <p className="mt-4 text-2xl text-[#F7F4ED]/90 max-w-2xl">
+            Everything you need to know about planning your wedding, social
+            celebration, corporate gala, PR event, or workshop with us.
+          </p>
+        </div>
+      </section>
+
+      {/* Interactive FAQ Section */}
+      <section className="px-6 sm:px-10 lg:px-14 py-20">
+        <div className="max-w-[1360px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-8">
+            <FaqAccordion showFilters />
+          </div>
+
+          {/* Right Direct Concierge Box */}
+          <aside className="lg:col-span-4 bg-white border border-[#20332F]/15 border-t-[3px] border-t-[#102B27] p-8 space-y-6">
+            <div>
+              <span className="eyebrow text-[#8F6B29] block">
+                Still Have Questions?
+              </span>
+              <h2 className="text-3xl text-[#102B27] mt-1">
+                Speak directly with our team
+              </h2>
+              <p className="text-xl text-[#52635F] mt-3 leading-relaxed">
+                Every celebration is unique. Reach out to Chelsea or Sudhakar
+                for a personal walkthrough of venues, timelines, and bespoke
+                mood boards.
+              </p>
+            </div>
+
+            <div className="space-y-4 pt-4 border-t border-[#20332F]/12">
+              {LEADERSHIP_TEAM.map((person) => (
+                <div key={person.name}>
+                  <span className="block text-sm uppercase tracking-[0.14em] text-[#8F6B29] font-semibold">
+                    {person.name} · {person.role}
+                  </span>
+                  <div className="text-lg text-[#102B27] mt-0.5 space-x-2">
+                    <a href={person.phoneHref} className="hover:text-[#8F6B29]">
+                      {person.phone}
+                    </a>
+                    {person.alternatePhone && (
+                      <>
+                        <span>·</span>
+                        <a
+                          href={person.alternatePhoneHref}
+                          className="hover:text-[#8F6B29]"
+                        >
+                          {person.alternatePhone}
+                        </a>
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <Link
+              href="/contact"
+              className="group w-full inline-flex items-stretch justify-between bg-[#102B27] border-b-2 border-[#DFC18A] text-[#F7F4ED] hover:bg-[#183631] transition-colors"
+            >
+              <span className="px-6 py-3.5 text-lg tracking-[0.12em] uppercase">
+                Enquire Now
+              </span>
+              <span
+                aria-hidden="true"
+                className="w-12 bg-[#DFC18A] text-[#102B27] flex items-center justify-center text-lg font-semibold"
+              >
+                →
+              </span>
+            </Link>
+          </aside>
+        </div>
+      </section>
+    </div>
+  );
+}

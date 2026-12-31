@@ -797,3 +797,73 @@ export const TESTIMONIALS = [
     event: "Corporate Gala & Workshop · Chennai",
   },
 ];
+
+export const FAQ_CATEGORIES = [
+  "All",
+  "Planning & Scope",
+  "Weddings & Design",
+  "Logistics & Booking",
+];
+
+export const FAQ_ITEMS = [
+  {
+    question: "What types of events does Opulent Event Planners specialize in?",
+    category: "Planning & Scope",
+    answer:
+      "We plan, design, and execute five core verticals: Weddings (including Mehendi, Haldi, Sangeet, Ceremony & Reception), Social Events (milestone birthdays, baby showers, anniversaries), Corporate Events, PR Events, and Workshops.",
+  },
+  {
+    question: "Where are you based, and do you handle destination events?",
+    category: "Logistics & Booking",
+    answer:
+      "We are based in Chennai, India, and regularly produce celebrations across Chennai, ECR, Mahabalipuram, Tamil Nadu, and destination venues across India—including full guest accommodations and inbound/outbound travel logistics.",
+  },
+  {
+    question: "What does your end-to-end event planning service include?",
+    category: "Planning & Scope",
+    answer:
+      "True to our promise 'We Plan, You Shine.', we handle venue suggestions, custom mood boards, decorators and florists, caterers and food tastings, guest accommodations and dining, artists (Emcees, DJs, Live Bands, Magicians), stationery and digital media, photographers, videographers, make-up artists, event keepsakes, photo-booths, live stations, games, return gifts, onground coordination, and inbound/outbound logistics.",
+  },
+  {
+    question: "How do mood boards and decor planning work?",
+    category: "Weddings & Design",
+    answer:
+      "After our initial consultation, we shortlist venues that fit your guest count and aesthetic, then create tailored visual mood boards covering color palettes, floral direction, lighting, drapery, tablescapes, and stationery before coordinating decorators and florists for execution.",
+  },
+  {
+    question: "Can you arrange caterers, menu curation, and food tastings?",
+    category: "Weddings & Design",
+    answer:
+      "Yes. We recommend trusted luxury and heritage caterers matched to your cuisine preferences, curate balanced multi-event menus, organize private food tastings for your family, and oversee buffet presentation and dining hospitality.",
+  },
+  {
+    question: "Do you help book photographers, videographers, and make-up artists?",
+    category: "Weddings & Design",
+    answer:
+      "Absolutely. We connect you with vetted photographers, candid filmmakers, and bridal/family make-up artists whose style matches your vision, and align their schedules cleanly with your ceremony timeline.",
+  },
+  {
+    question: "Can you plan entertainment, photo-booths, games, and return gifts?",
+    category: "Planning & Scope",
+    answer:
+      "Yes—from booking Emcees, DJs, Live Bands, and Magicians to designing interactive photo-booths, live food or craft stations, engaging guest games, custom event keepsakes, and luxury return gifts.",
+  },
+  {
+    question: "Do you manage guest accommodations and airport/venue logistics?",
+    category: "Logistics & Booking",
+    answer:
+      "Yes. We suggest hotel accommodations and dining options for out-of-town guests, prepare room welcome stationery and keepsakes, and coordinate inbound and outbound transfers so every guest arrives comfortably.",
+  },
+  {
+    question: "How far in advance should we reach out to book?",
+    category: "Logistics & Booking",
+    answer:
+      "For multi-day weddings, we recommend connecting 4 to 9 months ahead so we can secure preferred venues and top partners. For social events, corporate galas, PR launches, and workshops, 4 to 12 weeks is ideal—though we also accommodate tighter timelines when availability allows.",
+  },
+  {
+    question: "How do we start planning with Opulent Event Planners?",
+    category: "Logistics & Booking",
+    answer:
+      "Submit your event brief on our Contact page or reach out directly to Founder Chelsea Rawlin (+91 9940014000) or Sales & Marketing lead Sudhakar Samuel (+91 9884873808 / +91 9790846427). We respond within 24 hours to schedule your private consultation.",
+  },
+];

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import HeroShowcase from "@/components/HeroShowcase";
 import PortfolioGallery from "@/components/PortfolioGallery";
+import FaqAccordion from "@/components/FaqAccordion";
 import ConsultationForm from "@/components/ConsultationForm";
 import {
   BRAND,
@@ -338,7 +339,7 @@ export default function HomePage() {
           </div>
 
           {/* Testimonials */}
-          <div className="pt-20">
+          <div className="py-20 border-b border-[#20332F]/15">
             <span className="eyebrow text-[#8F6B29] block mb-2">
               Client Words
             </span>
@@ -365,6 +366,28 @@ export default function HomePage() {
                 </blockquote>
               ))}
             </div>
+          </div>
+
+          {/* FAQ Preview */}
+          <div className="pt-20">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+              <div>
+                <span className="eyebrow text-[#8F6B29] block mb-2">
+                  Common Questions
+                </span>
+                <h2 className="text-4xl sm:text-5xl text-[#102B27]">
+                  Frequently Asked Questions
+                </h2>
+              </div>
+              <Link
+                href="/faq"
+                className="text-lg uppercase tracking-[0.12em] text-[#102B27] hover:text-[#8F6B29] border-b border-[#8F6B29] pb-1 transition-colors"
+              >
+                View All FAQs →
+              </Link>
+            </div>
+
+            <FaqAccordion showFilters={false} maxItems={5} />
           </div>
         </div>
       </section>
