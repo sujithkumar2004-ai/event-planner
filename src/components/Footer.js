@@ -73,13 +73,13 @@ export default function Footer() {
           {/* Left: Brand & Positioning */}
           <div className="flex flex-col gap-4 max-w-sm">
             <div className="flex items-center gap-4">
-              <div className="relative w-14 h-14 overflow-hidden border border-[#DFC18A]/45 bg-[#F7F4ED] shrink-0">
+              <div className="relative w-14 h-14 shrink-0">
                 <Image
                   src={BRAND.logo}
                   alt="Opulent Event Planners Crest"
                   fill
                   sizes="56px"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
               <div>

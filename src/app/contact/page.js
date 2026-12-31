@@ -47,13 +47,13 @@ export default async function ContactPage({ searchParams }) {
           {/* Below: Direct Contacts Stacked Vertically */}
           <div className="w-full space-y-6">
             <div className="flex items-center gap-4 pb-6 border-b border-[#20332F]/15">
-              <div className="relative w-16 h-16 overflow-hidden border border-[#B69457]/50 bg-[#F7F4ED] shrink-0">
+              <div className="relative w-16 h-16 shrink-0">
                 <Image
                   src={BRAND.logo}
                   alt="Opulent Event Planners Crest"
                   fill
                   sizes="64px"
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
               <div>

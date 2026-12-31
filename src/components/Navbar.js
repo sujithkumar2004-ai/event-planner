@@ -49,13 +49,13 @@ export default function Navbar() {
           onClick={() => setMobileOpen(false)}
           className="flex items-center gap-2.5 sm:gap-4 min-w-0 shrink"
         >
-          <div className="relative w-11 h-11 sm:w-14 sm:h-14 overflow-hidden border border-[#DFC18A]/50 bg-[#F7F4ED] shrink-0">
+          <div className="relative w-11 h-11 sm:w-14 sm:h-14 shrink-0">
             <Image
               src={BRAND.logo}
               alt="Opulent Event Planners Logo"
               fill
               sizes="(max-width: 640px) 44px, 56px"
-              className="object-cover"
+              className="object-contain"
               priority
             />
           </div>

@@ -59,13 +59,13 @@ export default function ServicesPage() {
               Our Services
             </h2>
           </div>
-          <div className="relative w-16 h-16 overflow-hidden border border-[#B69457]/50 bg-[#F7F4ED] shrink-0">
+          <div className="relative w-16 h-16 shrink-0">
             <Image
               src={BRAND.logo}
               alt="Opulent Event Planners Crest"
               fill
               sizes="64px"
-              className="object-cover"
+              className="object-contain"
             />
           </div>
         </div>
