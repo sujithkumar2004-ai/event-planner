@@ -21,7 +21,7 @@ export default function FaqAccordion({
   return (
     <div>
       {showFilters && (
-        <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pb-7 border-b border-[#1C2D29]/12">
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-3 pb-8 border-b border-[#20332F]/15">
           {FAQ_CATEGORIES.map((category) => {
             const active = activeCategory === category;
             return (
@@ -33,9 +33,9 @@ export default function FaqAccordion({
                   setActiveCategory(category);
                   setOpenIndex(0);
                 }}
-                className={`py-1 font-editorial text-xs sm:text-[13px] uppercase tracking-[0.18em] transition-colors cursor-pointer bg-transparent border-0 ${
+                className={`py-1 text-lg uppercase tracking-[0.1em] transition-colors cursor-pointer bg-transparent border-0 ${
                   active
-                    ? "text-[#102B27] underline underline-offset-8 decoration-[#8C692D]"
+                    ? "text-[#102B27] font-semibold underline underline-offset-8 decoration-[#8F6B29]"
                     : "text-[#52635F] hover:text-[#102B27]"
                 }`}
               >
@@ -46,7 +46,7 @@ export default function FaqAccordion({
         </div>
       )}
 
-      <div className="divide-y divide-[#1C2D29]/12">
+      <div className="divide-y divide-[#20332F]/15">
         {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
@@ -57,20 +57,25 @@ export default function FaqAccordion({
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 className="w-full text-left flex items-start justify-between gap-6 cursor-pointer group"
               >
-                <h3 className="text-lg sm:text-xl text-[#102B27] group-hover:text-[#9E7A3D] transition-colors leading-snug font-medium">
-                  {item.question}
-                </h3>
+                <div className="flex items-baseline gap-4 sm:gap-6">
+                  <span className="text-base tracking-[0.16em] text-[#8F6B29] font-semibold shrink-0">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl text-[#102B27] group-hover:text-[#8F6B29] transition-colors leading-snug">
+                    {item.question}
+                  </h3>
+                </div>
                 <span
                   aria-hidden="true"
-                  className="text-xl text-[#9E7A3D] shrink-0 leading-none pt-0.5"
+                  className="text-2xl text-[#8F6B29] shrink-0 leading-none pt-1"
                 >
                   {isOpen ? "−" : "+"}
                 </span>
               </button>
 
               {isOpen && (
-                <div className="pr-4 pt-3.5">
-                  <p className="text-sm sm:text-base text-[#52635F] leading-relaxed max-w-3xl">
+                <div className="pl-10 sm:pl-12 pr-4 pt-4">
+                  <p className="text-xl sm:text-2xl text-[#52635F] leading-relaxed max-w-3xl">
                     {item.answer}
                   </p>
                 </div>
