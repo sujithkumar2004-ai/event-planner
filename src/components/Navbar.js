@@ -8,9 +8,8 @@ import { BRAND } from "@/data/portfolioData";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/portfolio", label: "Portfolio" },
   { href: "/services", label: "Services" },
-  { href: "/faq", label: "FAQs" },
+  { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -69,15 +68,15 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Desktop Single-Row Nav */}
-        <nav className="hidden lg:flex items-center gap-8">
+        {/* Desktop Single-Row Nav (4 Main Links: Home, Services, Team, Contact) */}
+        <nav className="hidden lg:flex items-center gap-9">
           {NAV_LINKS.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-xs uppercase tracking-[0.16em] transition-colors ${
+                className={`text-xs uppercase tracking-[0.18em] transition-colors ${
                   active
                     ? "text-[#DFC18A] underline underline-offset-[10px] decoration-[#DFC18A]"
                     : "text-[#F7F4ED]/85 hover:text-[#DFC18A]"
@@ -87,21 +86,6 @@ export default function Navbar() {
               </Link>
             );
           })}
-
-          <Link
-            href="/contact#enquiry-form"
-            onClick={(e) => {
-              if (pathname === "/contact") {
-                e.preventDefault();
-                document
-                  .getElementById("enquiry-form")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }
-            }}
-            className="ml-2 px-5 py-3 border border-[#DFC18A] text-[#DFC18A] hover:bg-[#DFC18A] hover:text-[#102B27] text-xs uppercase tracking-[0.18em] transition-colors"
-          >
-            Enquire Now
-          </Link>
         </nav>
 
         {/* Mobile Menu Button */}
@@ -126,7 +110,7 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`py-2.5 text-xs uppercase tracking-[0.18em] border-b border-white/10 ${
+                  className={`py-2.5 text-xs uppercase tracking-[0.18em] border-b border-white/10 last:border-b-0 ${
                     active ? "text-[#DFC18A]" : "text-[#F7F4ED]"
                   }`}
                 >
@@ -134,21 +118,6 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <Link
-              href="/contact#enquiry-form"
-              onClick={(e) => {
-                setMobileOpen(false);
-                if (pathname === "/contact") {
-                  e.preventDefault();
-                  document
-                    .getElementById("enquiry-form")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }
-              }}
-              className="mt-2 inline-flex justify-center px-5 py-3.5 border border-[#DFC18A] bg-[#DFC18A] text-[#102B27] text-xs uppercase tracking-[0.18em]"
-            >
-              Enquire Now
-            </Link>
           </nav>
         </div>
       )}

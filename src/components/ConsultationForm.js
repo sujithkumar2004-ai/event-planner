@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { PhoneIcon, WhatsAppIcon } from "@/components/Icons";
+import { supabase } from "@/lib/supabase";
 import { BRAND, LEADERSHIP_TEAM } from "@/data/portfolioData";
 
 const EVENT_CATEGORIES = [
@@ -71,6 +72,8 @@ export default function ConsultationForm({ defaultStyle = "" }) {
       : "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const toggleService = (service) => {
     setSelectedServices((prev) =>
@@ -85,20 +88,70 @@ export default function ConsultationForm({ defaultStyle = "" }) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
+  const buildWhatsAppUrl = () => {
+    const lines = [
+      "Hello Opulent Event Planners! New Event Enquiry:",
+      "",
+      `*Event Category:* ${selectedCategory}`,
+      `*Name:* ${formData.name.trim() || "Not provided"}`,
+      `*Phone:* ${formData.phone.trim() || "Not provided"}`,
+      `*Email:* ${formData.email.trim() || "Not provided"}`,
+      `*City / Venue:* ${formData.city.trim() || "Chennai"}`,
+      `*Tentative Date:* ${formData.date || "Flexible"}`,
+      `*Guest Count:* ${formData.guests || "Not specified"}`,
+      selectedServices.length
+        ? `*Services:* ${selectedServices.join(", ")}`
+        : null,
+      formData.notes.trim() ? `*Notes:* ${formData.notes.trim()}` : null,
+    ].filter((line) => line !== null);
+
+    return `https://api.whatsapp.com/send?phone=919940014000&text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
   };
 
-  const whatsappSummary = encodeURIComponent(
-    `Hello Opulent Event Planners! I would like to enquire about ${selectedCategory}${
-      formData.city ? ` in ${formData.city}` : ""
-    }${formData.date ? ` on ${formData.date}` : ""} (${formData.guests}).${
-      selectedServices.length
-        ? ` Services: ${selectedServices.join(", ")}.`
-        : ""
-    }${formData.name ? ` — ${formData.name}` : ""}`
-  );
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitError("");
+    setSubmitting(true);
+
+    const whatsappUrl = buildWhatsAppUrl();
+
+    try {
+      if (supabase) {
+        const { error } = await supabase.from("enquiries").insert([
+          {
+            category: selectedCategory,
+            services: selectedServices,
+            name: formData.name.trim(),
+            phone: formData.phone.trim(),
+            email: formData.email.trim(),
+            city: formData.city.trim() || null,
+            event_date: formData.date || null,
+            guests: formData.guests || null,
+            notes: formData.notes.trim() || null,
+          },
+        ]);
+
+        if (error) {
+          throw error;
+        }
+      }
+      setSubmitted(true);
+      if (typeof window !== "undefined") {
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      }
+    } catch (err) {
+      setSubmitError(
+        err?.message ||
+          "Could not save your enquiry right now. Please try again or reach us directly on WhatsApp."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const whatsappUrl = buildWhatsAppUrl();
 
   if (submitted) {
     return (
@@ -153,12 +206,13 @@ export default function ConsultationForm({ defaultStyle = "" }) {
 
         <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-4">
           <a
-            href={`https://wa.me/919940014000?text=${whatsappSummary}`}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-6 py-3.5 bg-[#DFC18A] text-[#102B27] hover:bg-[#F7F4ED] text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#DFC18A] text-[#102B27] hover:bg-[#F7F4ED] text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors"
           >
-            Continue on WhatsApp
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>Continue on WhatsApp</span>
           </a>
           <button
             type="button"
@@ -422,11 +476,18 @@ export default function ConsultationForm({ defaultStyle = "" }) {
 
       {/* Submit + Direct Concierge Line */}
       <div className="pt-2 space-y-4">
+        {submitError && (
+          <div className="px-4 py-3 bg-[#FFF4F2] border border-[#B91C1C]/30 text-[#991B1B] text-[13px]">
+            {submitError}
+          </div>
+        )}
+
         <button
           type="submit"
-          className="w-full py-4 bg-[#102B27] text-[#DFC18A] hover:bg-[#DFC18A] hover:text-[#102B27] border border-[#102B27] text-[11px] uppercase tracking-[0.22em] font-semibold transition-colors cursor-pointer"
+          disabled={submitting}
+          className="w-full py-4 bg-[#102B27] text-[#DFC18A] hover:bg-[#DFC18A] hover:text-[#102B27] border border-[#102B27] text-[11px] uppercase tracking-[0.22em] font-semibold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          Request Private Consultation
+          {submitting ? "Sending Enquiry..." : "Request Private Consultation"}
         </button>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#52635F] pt-1">
@@ -438,7 +499,7 @@ export default function ConsultationForm({ defaultStyle = "" }) {
             <span>{LEADERSHIP_TEAM[0].phone} (Chelsea)</span>
           </a>
           <a
-            href={`https://wa.me/919940014000?text=${whatsappSummary}`}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 uppercase tracking-[0.14em] text-xs text-[#8F6B29] hover:text-[#102B27]"

@@ -115,8 +115,8 @@ export default function Footer() {
             </div>
 
             <p className="text-[14px] text-[#F7F4ED]/80 leading-[1.8]">
-              Chennai&apos;s one stop shop for all your Event Needs — End to End
-              Event Planning Solutions for {BRAND.specialties.join(", ")}.
+              Bespoke event planning, design, and onground execution across{" "}
+              {BRAND.location} and destination venues.
             </p>
           </div>
 
@@ -175,22 +175,16 @@ export default function Footer() {
                 Home
               </Link>
               <Link
-                href="/portfolio"
-                className="hover:text-[#DFC18A] transition-colors"
-              >
-                Portfolio
-              </Link>
-              <Link
                 href="/services"
                 className="hover:text-[#DFC18A] transition-colors"
               >
                 Services
               </Link>
               <Link
-                href="/faq"
+                href="/team"
                 className="hover:text-[#DFC18A] transition-colors"
               >
-                FAQs
+                Team
               </Link>
               <Link
                 href="/contact"
